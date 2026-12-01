@@ -200,9 +200,9 @@ h2 span {
 .about {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 8% 48%, rgba(32,255,101,.035), transparent 32%),
-    linear-gradient(115deg, #050907 0%, #070e09 55%, #030705 100%);
+  background: #041008;
+  border-top: 0;
+  padding-top: 64px;
 }
 .about-layout {
   display: grid;
@@ -341,8 +341,28 @@ h2 span {
   padding: 38px 0 44px;
   background: #041008;
   border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 0;
+  margin-bottom: 0;
+  padding-bottom: 54px;
   overflow: hidden;
+  position: relative;
+}
+.recognition-strip::after {
+  content: "";
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(32,255,101,.12) 12%,
+    rgba(32,255,101,.62) 50%,
+    rgba(32,255,101,.12) 88%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px rgba(32,255,101,.18);
 }
 
 .strip-title {
@@ -359,8 +379,40 @@ h2 span {
   overflow: hidden;
   position: relative;
   padding: 4px 0 12px;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.org-slider::before,
+.org-slider::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  bottom: 0;
+  width: clamp(90px, 13vw, 210px);
+  pointer-events: none;
+}
+.org-slider::before {
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    #041008 0%,
+    rgba(4, 16, 8, .96) 24%,
+    rgba(4, 16, 8, .72) 56%,
+    rgba(4, 16, 8, 0) 100%
+  );
+  box-shadow: 24px 0 38px rgba(0, 0, 0, .28);
+}
+.org-slider::after {
+  right: 0;
+  background: linear-gradient(
+    270deg,
+    #041008 0%,
+    rgba(4, 16, 8, .96) 24%,
+    rgba(4, 16, 8, .72) 56%,
+    rgba(4, 16, 8, 0) 100%
+  );
+  box-shadow: -24px 0 38px rgba(0, 0, 0, .28);
 }
 
 .org-slider-track {
@@ -450,6 +502,10 @@ h2 span {
     width: 150px;
     min-width: 150px;
     min-height: 126px;
+  }
+  .org-slider::before,
+  .org-slider::after {
+    width: 58px;
   }
 }
 
@@ -1416,7 +1472,7 @@ footer span {
         <div class="education-marker"><span class="education-dot"></span></div>
         <div class="education-card">
           <div class="education-level">BACHELOR'S DEGREE</div>
-          <h3>B.E (Computer Engineering)</h3>
+          <h3>B.E. – Computer Engineering</h3>
         </div>
       </article>
     </div>
