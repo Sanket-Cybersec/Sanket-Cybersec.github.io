@@ -336,106 +336,241 @@ h2 span {
   .about-highlights { gap: 9px; }
 }
 
-/* OFFSEC-INSPIRED ORGANISATION LOGO STRIP */
+/* SLIDING ORGANISATION LOGO CARDS */
 .recognition-strip {
-  padding: 48px 0 54px;
-  background:
-    linear-gradient(90deg, #010803 0%, #041008 12%, #041008 88%, #010803 100%);
-  border: 0;
+  padding: 38px 0 44px;
+  background: #041008;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   overflow: hidden;
 }
+
 .strip-title {
   text-align: center;
-  color: #f5f3f8;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0;
-  margin: 0 5% 34px;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  color: #b8eac4;
+  letter-spacing: 3px;
+  margin: 0 5% 28px;
 }
+
 .org-slider {
   width: 100%;
   overflow: hidden;
   position: relative;
-  padding: 2px 0 8px;
+  padding: 4px 0 12px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
 }
-.org-slider::before,
-.org-slider::after {
-  content: "";
-  position: absolute;
-  z-index: 3;
-  top: 0;
-  bottom: 0;
-  width: clamp(55px, 10vw, 165px);
-  pointer-events: none;
-}
-.org-slider::before {
-  left: 0;
-  background: linear-gradient(90deg, #041008 0%, rgba(4,16,8,.88) 30%, rgba(4,16,8,0) 100%);
-}
-.org-slider::after {
-  right: 0;
-  background: linear-gradient(270deg, #041008 0%, rgba(4,16,8,.88) 30%, rgba(4,16,8,0) 100%);
-}
+
 .org-slider-track {
   display: flex;
   width: max-content;
-  animation: orgSlide 42s linear infinite;
+  animation: orgSlide 48s linear infinite;
   will-change: transform;
 }
-.org-slider:hover .org-slider-track { animation-play-state: paused; }
+
+.org-slider:hover .org-slider-track {
+  animation-play-state: paused;
+}
+
 .org-slider-group {
   display: flex;
-  align-items: center;
-  justify-content: space-around;
-  gap: clamp(46px, 6vw, 96px);
-  padding: 0 clamp(26px, 4vw, 58px);
+  align-items: stretch;
+  gap: 18px;
+  padding: 0 9px;
 }
-.org-logo {
-  min-width: max-content;
-  display: inline-flex;
+
+.org-card {
+  width: 173px;
+  min-width: 173px;
+  min-height: 132px;
+  padding: 12px 10px 11px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  color: #f2f0f5;
-  white-space: nowrap;
-  opacity: .94;
-  font-size: clamp(18px, 2vw, 27px);
-  font-weight: 650;
-  letter-spacing: -.6px;
-  line-height: 1;
+  text-align: center;
+  background: rgba(1, 15, 6, .82);
+  border: 1px solid #0aa83d;
+  border-radius: 15px;
+  box-shadow: inset 0 0 18px rgba(0, 255, 80, .035);
+  transition: border-color .22s ease, box-shadow .22s ease;
 }
-.org-logo img {
+
+.org-card:hover {
+  border-color: #20ff65;
+  box-shadow: 0 0 22px rgba(0, 255, 80, .15);
+}
+
+.org-logo-wrap {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: #fff;
+  padding: 5px;
+  flex: 0 0 auto;
+}
+
+.org-logo-wrap img {
   display: block;
-  flex: 0 0 38px;
+  max-width: 100%;
+  max-height: 100%;
   width: 38px;
   height: 38px;
   object-fit: contain;
-  border-radius: 5px;
-  filter: none;
 }
-.org-logo span {
-  display: inline-block;
-  color: #f2f0f5;
-  font-size: clamp(17px, 1.8vw, 24px);
+
+.org-card-name {
+  color: #e5f4e8;
+  font-size: 12px;
   font-weight: 650;
-  letter-spacing: -.45px;
+  line-height: 1.3;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
-.org-logo:nth-child(3) span,
-.org-logo:nth-child(4) span { font-size: clamp(15px, 1.5vw, 20px); }
+
 @keyframes orgSlide {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+
 @media (max-width: 620px) {
-  .recognition-strip { padding: 38px 0 42px; }
-  .strip-title { font-size: 14px; margin-bottom: 28px; }
-  .org-slider-group { gap: 36px; }
-  .org-logo span { font-size: 17px; }
-  .org-logo img { flex-basis: 30px; width: 30px; height: 30px; }
+  .recognition-strip { padding: 30px 0 34px; }
+  .strip-title {
+    font-size: 10px;
+    line-height: 1.7;
+    letter-spacing: 2px;
+  }
+  .org-card {
+    width: 150px;
+    min-width: 150px;
+    min-height: 126px;
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .org-slider-track { animation: none; }
 }
+/* EDUCATION & QUALIFICATIONS */
+#qualifications {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 10% 18%, rgba(32,255,101,.055), transparent 30%),
+    linear-gradient(115deg, #030a05 0%, #07150b 55%, #030a05 100%);
+  border-top: 1px solid rgba(32,255,101,.10);
+  border-bottom: 1px solid rgba(32,255,101,.10);
+}
+.qualification-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+}
+.qualification-intro {
+  max-width: 720px;
+  margin: -12px 0 34px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.education-timeline {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.education-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 17px;
+  align-items: stretch;
+}
+.education-marker {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.education-marker::after {
+  content: "";
+  position: absolute;
+  top: 34px;
+  bottom: -22px;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(32,255,101,.72), rgba(32,255,101,.10));
+}
+.education-item:last-child .education-marker::after { display: none; }
+.education-dot {
+  position: relative;
+  z-index: 1;
+  width: 13px;
+  height: 13px;
+  margin-top: 16px;
+  border-radius: 50%;
+  background: #20ff65;
+  border: 3px solid #0a1b0f;
+  box-shadow: 0 0 0 3px rgba(32,255,101,.15), 0 0 16px rgba(32,255,101,.35);
+  animation: educationDotPulse 1.5s ease-in-out infinite;
+}
+@keyframes educationDotPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 3px rgba(32,255,101,.14), 0 0 12px rgba(32,255,101,.30);
+    transform: scale(1);
+  }
+  50% {
+    opacity: .38;
+    box-shadow: 0 0 0 7px rgba(32,255,101,.04), 0 0 23px rgba(32,255,101,.72);
+    transform: scale(1.18);
+  }
+}
+.education-card {
+  padding: 23px 25px;
+  border: 1px solid rgba(100,145,112,.28);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(15,34,21,.92), rgba(5,15,8,.96));
+  box-shadow: inset 0 1px 0 rgba(220,255,229,.035), 0 12px 28px rgba(0,0,0,.18);
+  transition: border-color .2s ease, transform .2s ease;
+}
+.education-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(32,255,101,.65);
+}
+.education-level {
+  color: #54ff83;
+  font: 11px Consolas, monospace;
+  letter-spacing: 1.6px;
+  margin-bottom: 9px;
+}
+.education-card h3 {
+  color: #effff2;
+  font-size: clamp(19px, 2.4vw, 24px);
+  line-height: 1.35;
+  margin-bottom: 7px;
+}
+.education-card p {
+  color: #a6c6ad;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.education-fullform {
+  color: #d3e8d8 !important;
+  font-size: 14px !important;
+}
+@media (max-width: 600px) {
+  .education-item { grid-template-columns: 30px minmax(0, 1fr); gap: 10px; }
+  .education-card { padding: 19px 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .education-card { transition: none; }
+  .education-dot { animation: none; }
+}
+
 /* RECOGNITION CARDS */
 
 .cards {
@@ -1044,6 +1179,7 @@ footer span {
   <nav>
     <a href="#home">HOME</a>
     <a href="#about">ABOUT</a>
+    <a href="#qualifications">QUALIFICATIONS</a>
     <a href="#recognition">RECOGNITION</a>
     <a href="#contact">CONTACT</a>
   </nav>
@@ -1085,29 +1221,126 @@ footer span {
 <section class="recognition-strip" id="organisations">
   <div class="strip-title">// ORGANISATIONS RECOGNISING MY SECURITY RESEARCH</div>
   <div class="org-slider" aria-label="Organisations recognising my security research">
-<div class="org-slider-track">
+    <div class="org-slider-track">
       <div class="org-slider-group">
-        <div class="org-logo" role="img" aria-label="NASA"><img src="https://www.google.com/s2/favicons?domain=nasa.gov&amp;sz=128" alt="NASA logo" loading="lazy"><span>NASA</span></div>
-        <div class="org-logo" role="img" aria-label="Philips"><img src="https://www.google.com/s2/favicons?domain=philips.com&amp;sz=128" alt="Philips logo" loading="lazy"><span>Philips</span></div>
-        <div class="org-logo" role="img" aria-label="Ministry of Education"><img src="https://www.google.com/s2/favicons?domain=education.govt.nz&amp;sz=128" alt="Ministry of Education logo" loading="lazy"><span>Ministry of Education</span></div>
-        <div class="org-logo" role="img" aria-label="Leiden University"><img src="https://www.google.com/s2/favicons?domain=universiteitleiden.nl&amp;sz=128" alt="Leiden University logo" loading="lazy"><span>Leiden University</span></div>
-        <div class="org-logo" role="img" aria-label="Qwilr"><img src="https://www.google.com/s2/favicons?domain=qwilr.com&amp;sz=128" alt="Qwilr logo" loading="lazy"><span>Qwilr</span></div>
-        <div class="org-logo" role="img" aria-label="KIT"><img src="https://www.google.com/s2/favicons?domain=kit.edu&amp;sz=128" alt="KIT logo" loading="lazy"><span>KIT</span></div>
-        <div class="org-logo" role="img" aria-label="Nokia"><img src="https://www.google.com/s2/favicons?domain=nokia.com&amp;sz=128" alt="Nokia logo" loading="lazy"><span>Nokia</span></div>
-        <div class="org-logo" role="img" aria-label="LG"><img src="https://www.google.com/s2/favicons?domain=lg.com&amp;sz=128" alt="LG logo" loading="lazy"><span>LG</span></div>
+<div class="org-card">
+  <div class="org-logo-wrap">
+    <img src="https://www.google.com/s2/favicons?domain=nasa.gov&sz=128"
+         alt="NASA logo" loading="lazy">
+  </div>
+  <div class="org-card-name">NASA</div>
+</div>
+<div class="org-card">
+  <div class="org-logo-wrap">
+    <img src="https://www.google.com/s2/favicons?domain=philips.com&sz=128"
+         alt="Philips logo" loading="lazy">
+  </div>
+  <div class="org-card-name">Philips</div>
+</div>
+<div class="org-card">
+  <div class="org-logo-wrap">
+    <img src="https://www.google.com/s2/favicons?domain=education.govt.nz&sz=128"
+         alt="Ministry of Education logo" loading="lazy">
+  </div>
+  <div class="org-card-name">Ministry of Education</div>
+</div>
+<div class="org-card">
+  <div class="org-logo-wrap">
+    <img src="https://www.google.com/s2/favicons?domain=universiteitleiden.nl&sz=128"
+         alt="Leiden University logo" loading="lazy">
+  </div>
+  <div class="org-card-name">Leiden University</div>
+</div>
+<div class="org-card">
+  <div class="org-logo-wrap">
+    <img src="https://www.google.com/s2/favicons?domain=qwilr.com&sz=128"
+         alt="Qwilr logo" loading="lazy">
+  </div>
+  <div class="org-card-name">Qwilr</div>
+</div>
+<div class="org-card">
+  <div class="org-logo-wrap">
+    <img src="https://www.google.com/s2/favicons?domain=kit.edu&sz=128"
+         alt="KIT logo" loading="lazy">
+  </div>
+  <div class="org-card-name">KIT</div>
+</div>
+<div class="org-card">
+  <div class="org-logo-wrap">
+    <img src="https://www.google.com/s2/favicons?domain=nokia.com&sz=128"
+         alt="Nokia logo" loading="lazy">
+  </div>
+  <div class="org-card-name">Nokia</div>
+</div>
+<div class="org-card">
+  <div class="org-logo-wrap">
+    <img src="https://www.google.com/s2/favicons?domain=lg.com&sz=128"
+         alt="LG logo" loading="lazy">
+  </div>
+  <div class="org-card-name">LG</div>
+</div>
+
       </div>
       <div class="org-slider-group" aria-hidden="true">
-        <div class="org-logo" role="img" aria-label="NASA"><img src="https://www.google.com/s2/favicons?domain=nasa.gov&amp;sz=128" alt="NASA logo" loading="lazy"><span>NASA</span></div>
-        <div class="org-logo" role="img" aria-label="Philips"><img src="https://www.google.com/s2/favicons?domain=philips.com&amp;sz=128" alt="Philips logo" loading="lazy"><span>Philips</span></div>
-        <div class="org-logo" role="img" aria-label="Ministry of Education"><img src="https://www.google.com/s2/favicons?domain=education.govt.nz&amp;sz=128" alt="Ministry of Education logo" loading="lazy"><span>Ministry of Education</span></div>
-        <div class="org-logo" role="img" aria-label="Leiden University"><img src="https://www.google.com/s2/favicons?domain=universiteitleiden.nl&amp;sz=128" alt="Leiden University logo" loading="lazy"><span>Leiden University</span></div>
-        <div class="org-logo" role="img" aria-label="Qwilr"><img src="https://www.google.com/s2/favicons?domain=qwilr.com&amp;sz=128" alt="Qwilr logo" loading="lazy"><span>Qwilr</span></div>
-        <div class="org-logo" role="img" aria-label="KIT"><img src="https://www.google.com/s2/favicons?domain=kit.edu&amp;sz=128" alt="KIT logo" loading="lazy"><span>KIT</span></div>
-        <div class="org-logo" role="img" aria-label="Nokia"><img src="https://www.google.com/s2/favicons?domain=nokia.com&amp;sz=128" alt="Nokia logo" loading="lazy"><span>Nokia</span></div>
-        <div class="org-logo" role="img" aria-label="LG"><img src="https://www.google.com/s2/favicons?domain=lg.com&amp;sz=128" alt="LG logo" loading="lazy"><span>LG</span></div>
+<div class="org-card">
+  <div class="org-logo-wrap">
+    <img src="https://www.google.com/s2/favicons?domain=nasa.gov&sz=128"
+         alt="NASA logo" loading="lazy">
+  </div>
+  <div class="org-card-name">NASA</div>
+</div>
+<div class="org-card">
+  <div class="org-logo-wrap">
+    <img src="https://www.google.com/s2/favicons?domain=philips.com&sz=128"
+         alt="Philips logo" loading="lazy">
+  </div>
+  <div class="org-card-name">Philips</div>
+</div>
+<div class="org-card">
+  <div class="org-logo-wrap">
+    <img src="https://www.google.com/s2/favicons?domain=education.govt.nz&sz=128"
+         alt="Ministry of Education logo" loading="lazy">
+  </div>
+  <div class="org-card-name">Ministry of Education</div>
+</div>
+<div class="org-card">
+  <div class="org-logo-wrap">
+    <img src="https://www.google.com/s2/favicons?domain=universiteitleiden.nl&sz=128"
+         alt="Leiden University logo" loading="lazy">
+  </div>
+  <div class="org-card-name">Leiden University</div>
+</div>
+<div class="org-card">
+  <div class="org-logo-wrap">
+    <img src="https://www.google.com/s2/favicons?domain=qwilr.com&sz=128"
+         alt="Qwilr logo" loading="lazy">
+  </div>
+  <div class="org-card-name">Qwilr</div>
+</div>
+<div class="org-card">
+  <div class="org-logo-wrap">
+    <img src="https://www.google.com/s2/favicons?domain=kit.edu&sz=128"
+         alt="KIT logo" loading="lazy">
+  </div>
+  <div class="org-card-name">KIT</div>
+</div>
+<div class="org-card">
+  <div class="org-logo-wrap">
+    <img src="https://www.google.com/s2/favicons?domain=nokia.com&sz=128"
+         alt="Nokia logo" loading="lazy">
+  </div>
+  <div class="org-card-name">Nokia</div>
+</div>
+<div class="org-card">
+  <div class="org-logo-wrap">
+    <img src="https://www.google.com/s2/favicons?domain=lg.com&sz=128"
+         alt="LG logo" loading="lazy">
+  </div>
+  <div class="org-card-name">LG</div>
+</div>
+
       </div>
     </div>
-
   </div>
 </section>
 
@@ -1156,6 +1389,36 @@ footer span {
         <span>Vulnerability Research</span>
         <span>Responsible Disclosure</span>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & QUALIFICATIONS -->
+<section id="qualifications">
+  <div class="qualification-wrap">
+    <div class="section-label">// 02. ACADEMIC BACKGROUND</div>
+    <h2>EDUCATION &amp; <span>QUALIFICATIONS</span></h2>
+    <p class="qualification-intro">
+      Academic foundations supporting my work in cybersecurity and information technology.
+    </p>
+
+    <div class="education-timeline">
+      <article class="education-item">
+        <div class="education-marker"><span class="education-dot"></span></div>
+        <div class="education-card">
+          <div class="education-level">POSTGRADUATE DIPLOMA</div>
+          <h3>PG-DITISS</h3>
+          <p class="education-fullform">Post Graduate Diploma in IT Infrastructure, Systems &amp; Security</p>
+        </div>
+      </article>
+
+      <article class="education-item">
+        <div class="education-marker"><span class="education-dot"></span></div>
+        <div class="education-card">
+          <div class="education-level">BACHELOR'S DEGREE</div>
+          <h3>B.E (Computer Engineering)</h3>
+        </div>
+      </article>
     </div>
   </div>
 </section>
