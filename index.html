@@ -336,123 +336,94 @@ h2 span {
   .about-highlights { gap: 9px; }
 }
 
-/* SLIDING ORGANISATION LOGO CARDS */
+/* OFFSEC-INSPIRED ORGANISATION LOGO STRIP */
 .recognition-strip {
-  padding: 38px 0 44px;
-  background: #041008;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  padding: 48px 0 54px;
+  background:
+    linear-gradient(90deg, #010803 0%, #041008 12%, #041008 88%, #010803 100%);
+  border: 0;
   overflow: hidden;
 }
-
 .strip-title {
   text-align: center;
-  font-family: Consolas, monospace;
-  font-size: 12px;
-  color: #b8eac4;
-  letter-spacing: 3px;
-  margin: 0 5% 28px;
+  color: #f5f3f8;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0 5% 34px;
 }
-
 .org-slider {
   width: 100%;
   overflow: hidden;
   position: relative;
-  padding: 4px 0 12px;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  padding: 2px 0 8px;
 }
-
+.org-slider::before,
+.org-slider::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  width: clamp(55px, 10vw, 165px);
+  pointer-events: none;
+}
+.org-slider::before {
+  left: 0;
+  background: linear-gradient(90deg, #041008 0%, rgba(4,16,8,.88) 30%, rgba(4,16,8,0) 100%);
+}
+.org-slider::after {
+  right: 0;
+  background: linear-gradient(270deg, #041008 0%, rgba(4,16,8,.88) 30%, rgba(4,16,8,0) 100%);
+}
 .org-slider-track {
   display: flex;
   width: max-content;
-  animation: orgSlide 48s linear infinite;
+  animation: orgSlide 42s linear infinite;
   will-change: transform;
 }
-
-.org-slider:hover .org-slider-track {
-  animation-play-state: paused;
-}
-
+.org-slider:hover .org-slider-track { animation-play-state: paused; }
 .org-slider-group {
   display: flex;
-  align-items: stretch;
-  gap: 18px;
-  padding: 0 9px;
+  align-items: center;
+  justify-content: space-around;
+  gap: clamp(46px, 6vw, 96px);
+  padding: 0 clamp(26px, 4vw, 58px);
 }
-
-.org-card {
-  width: 173px;
-  min-width: 173px;
-  min-height: 132px;
-  padding: 12px 10px 11px;
-  display: flex;
-  flex-direction: column;
+.org-logo {
+  min-width: max-content;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  text-align: center;
-  background: rgba(1, 15, 6, .82);
-  border: 1px solid #0aa83d;
-  border-radius: 15px;
-  box-shadow: inset 0 0 18px rgba(0, 255, 80, .035);
-  transition: border-color .22s ease, box-shadow .22s ease;
+  color: #f2f0f5;
+  white-space: nowrap;
+  opacity: .94;
+  font-size: clamp(18px, 2vw, 27px);
+  font-weight: 650;
+  letter-spacing: -.6px;
+  line-height: 1;
 }
-
-.org-card:hover {
-  border-color: #20ff65;
-  box-shadow: 0 0 22px rgba(0, 255, 80, .15);
-}
-
-.org-logo-wrap {
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9px;
-  background: #fff;
-  padding: 5px;
-  flex: 0 0 auto;
-}
-
-.org-logo-wrap img {
+.org-logo img {
   display: block;
-  max-width: 100%;
-  max-height: 100%;
-  width: 38px;
-  height: 38px;
+  width: 31px;
+  height: 31px;
   object-fit: contain;
 }
-
-.org-card-name {
-  color: #e5f4e8;
-  font-size: 12px;
-  font-weight: 650;
-  line-height: 1.3;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-
+.org-logo.text-mark span { font-weight: 650; }
+.org-logo:nth-child(3) span,
+.org-logo:nth-child(4) span { font-size: clamp(15px, 1.55vw, 21px); }
 @keyframes orgSlide {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
-
 @media (max-width: 620px) {
-  .recognition-strip { padding: 30px 0 34px; }
-  .strip-title {
-    font-size: 10px;
-    line-height: 1.7;
-    letter-spacing: 2px;
-  }
-  .org-card {
-    width: 150px;
-    min-width: 150px;
-    min-height: 126px;
-  }
+  .recognition-strip { padding: 38px 0 42px; }
+  .strip-title { font-size: 14px; margin-bottom: 28px; }
+  .org-slider-group { gap: 36px; }
+  .org-logo { font-size: 18px; }
+  .org-logo img { width: 25px; height: 25px; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .org-slider-track { animation: none; }
 }
@@ -1105,112 +1076,29 @@ footer span {
 <section class="recognition-strip" id="organisations">
   <div class="strip-title">// ORGANISATIONS RECOGNISING MY SECURITY RESEARCH</div>
   <div class="org-slider" aria-label="Organisations recognising my security research">
-    <div class="org-slider-track">
+<div class="org-slider-track">
       <div class="org-slider-group">
-<div class="org-card">
-  <div class="org-logo-wrap">
-    <img src="https://www.google.com/s2/favicons?domain=nasa.gov&sz=128"
-         alt="NASA logo" loading="lazy">
-  </div>
-  <div class="org-card-name">NASA</div>
-</div>
-<div class="org-card">
-  <div class="org-logo-wrap">
-    <img src="https://www.google.com/s2/favicons?domain=philips.com&sz=128"
-         alt="Philips logo" loading="lazy">
-  </div>
-  <div class="org-card-name">Philips</div>
-</div>
-<div class="org-card">
-  <div class="org-logo-wrap">
-    <img src="https://www.google.com/s2/favicons?domain=education.govt.nz&sz=128"
-         alt="Ministry of Education logo" loading="lazy">
-  </div>
-  <div class="org-card-name">Ministry of Education</div>
-</div>
-<div class="org-card">
-  <div class="org-logo-wrap">
-    <img src="https://www.google.com/s2/favicons?domain=universiteitleiden.nl&sz=128"
-         alt="Leiden University logo" loading="lazy">
-  </div>
-  <div class="org-card-name">Leiden University</div>
-</div>
-<div class="org-card">
-  <div class="org-logo-wrap">
-    <img src="https://www.google.com/s2/favicons?domain=qwilr.com&sz=128"
-         alt="Qwilr logo" loading="lazy">
-  </div>
-  <div class="org-card-name">Qwilr</div>
-</div>
-<div class="org-card">
-  <div class="org-logo-wrap">
-    <img src="https://www.google.com/s2/favicons?domain=kit.edu&sz=128"
-         alt="KIT logo" loading="lazy">
-  </div>
-  <div class="org-card-name">KIT</div>
-</div>
-<div class="org-card">
-  <div class="org-logo-wrap">
-    <img src="https://www.google.com/s2/favicons?domain=nokia.com&sz=128"
-         alt="Nokia logo" loading="lazy">
-  </div>
-  <div class="org-card-name">Nokia</div>
-</div>
-
+        <div class="org-logo has-mark" role="img" aria-label="NASA"><img src="https://cdn.simpleicons.org/nasa/FFFFFF" alt="" loading="lazy"><span>NASA</span></div>
+        <div class="org-logo has-mark" role="img" aria-label="Philips"><img src="https://cdn.simpleicons.org/philips/FFFFFF" alt="" loading="lazy"><span>Philips</span></div>
+        <div class="org-logo text-mark" role="img" aria-label="Ministry of Education"><span>Ministry of Education</span></div>
+        <div class="org-logo text-mark" role="img" aria-label="Leiden University"><span>Leiden University</span></div>
+        <div class="org-logo has-mark" role="img" aria-label="Qwilr"><img src="https://cdn.simpleicons.org/qwilr/FFFFFF" alt="" loading="lazy"><span>Qwilr</span></div>
+        <div class="org-logo text-mark" role="img" aria-label="KIT"><span>KIT</span></div>
+        <div class="org-logo has-mark" role="img" aria-label="Nokia"><img src="https://cdn.simpleicons.org/nokia/FFFFFF" alt="" loading="lazy"><span>Nokia</span></div>
+        <div class="org-logo has-mark" role="img" aria-label="LG"><img src="https://cdn.simpleicons.org/lg/FFFFFF" alt="" loading="lazy"><span>LG</span></div>
       </div>
       <div class="org-slider-group" aria-hidden="true">
-<div class="org-card">
-  <div class="org-logo-wrap">
-    <img src="https://www.google.com/s2/favicons?domain=nasa.gov&sz=128"
-         alt="NASA logo" loading="lazy">
-  </div>
-  <div class="org-card-name">NASA</div>
-</div>
-<div class="org-card">
-  <div class="org-logo-wrap">
-    <img src="https://www.google.com/s2/favicons?domain=philips.com&sz=128"
-         alt="Philips logo" loading="lazy">
-  </div>
-  <div class="org-card-name">Philips</div>
-</div>
-<div class="org-card">
-  <div class="org-logo-wrap">
-    <img src="https://www.google.com/s2/favicons?domain=education.govt.nz&sz=128"
-         alt="Ministry of Education logo" loading="lazy">
-  </div>
-  <div class="org-card-name">Ministry of Education</div>
-</div>
-<div class="org-card">
-  <div class="org-logo-wrap">
-    <img src="https://www.google.com/s2/favicons?domain=universiteitleiden.nl&sz=128"
-         alt="Leiden University logo" loading="lazy">
-  </div>
-  <div class="org-card-name">Leiden University</div>
-</div>
-<div class="org-card">
-  <div class="org-logo-wrap">
-    <img src="https://www.google.com/s2/favicons?domain=qwilr.com&sz=128"
-         alt="Qwilr logo" loading="lazy">
-  </div>
-  <div class="org-card-name">Qwilr</div>
-</div>
-<div class="org-card">
-  <div class="org-logo-wrap">
-    <img src="https://www.google.com/s2/favicons?domain=kit.edu&sz=128"
-         alt="KIT logo" loading="lazy">
-  </div>
-  <div class="org-card-name">KIT</div>
-</div>
-<div class="org-card">
-  <div class="org-logo-wrap">
-    <img src="https://www.google.com/s2/favicons?domain=nokia.com&sz=128"
-         alt="Nokia logo" loading="lazy">
-  </div>
-  <div class="org-card-name">Nokia</div>
-</div>
-
+        <div class="org-logo has-mark" role="img" aria-label="NASA"><img src="https://cdn.simpleicons.org/nasa/FFFFFF" alt="" loading="lazy"><span>NASA</span></div>
+        <div class="org-logo has-mark" role="img" aria-label="Philips"><img src="https://cdn.simpleicons.org/philips/FFFFFF" alt="" loading="lazy"><span>Philips</span></div>
+        <div class="org-logo text-mark" role="img" aria-label="Ministry of Education"><span>Ministry of Education</span></div>
+        <div class="org-logo text-mark" role="img" aria-label="Leiden University"><span>Leiden University</span></div>
+        <div class="org-logo has-mark" role="img" aria-label="Qwilr"><img src="https://cdn.simpleicons.org/qwilr/FFFFFF" alt="" loading="lazy"><span>Qwilr</span></div>
+        <div class="org-logo text-mark" role="img" aria-label="KIT"><span>KIT</span></div>
+        <div class="org-logo has-mark" role="img" aria-label="Nokia"><img src="https://cdn.simpleicons.org/nokia/FFFFFF" alt="" loading="lazy"><span>Nokia</span></div>
+        <div class="org-logo has-mark" role="img" aria-label="LG"><img src="https://cdn.simpleicons.org/lg/FFFFFF" alt="" loading="lazy"><span>LG</span></div>
       </div>
     </div>
+
   </div>
 </section>
 
@@ -1548,6 +1436,16 @@ const achievements = [
     ],
     verificationUrl: "https://www.nokia.com/we-are-nokia/security/products/cvd/hall-of-fame/"
   },
+  {
+    title: "LG",
+    category: "LETTER OF APPRECIATION",
+    location: "SOUTH KOREA",
+    description: "Received a Letter of Appreciation from LG Product Security after the reported vulnerability was fixed by the development team.",
+    documents: [
+      { label: "View Letter of Appreciation (PDF)", url: "documents/lg-letter-of-appreciation.pdf" }
+    ],
+    verificationUrl: ""
+  },
 ];
 
 function renderAchievements() {
@@ -1561,7 +1459,8 @@ function renderAchievements() {
     "Leiden University": "universiteitleiden.nl",
     "Qwilr": "qwilr.com",
     "KIT": "kit.edu",
-    "Nokia": "nokia.com"
+    "Nokia": "nokia.com",
+    "LG": "lg.com"
   };
 
   grid.innerHTML = achievements.map((item) => {
