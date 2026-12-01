@@ -406,13 +406,22 @@ h2 span {
 }
 .org-logo img {
   display: block;
-  width: 31px;
-  height: 31px;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
   object-fit: contain;
+  border-radius: 5px;
+  filter: none;
 }
-.org-logo.text-mark span { font-weight: 650; }
+.org-logo span {
+  display: inline-block;
+  color: #f2f0f5;
+  font-size: clamp(17px, 1.8vw, 24px);
+  font-weight: 650;
+  letter-spacing: -.45px;
+}
 .org-logo:nth-child(3) span,
-.org-logo:nth-child(4) span { font-size: clamp(15px, 1.55vw, 21px); }
+.org-logo:nth-child(4) span { font-size: clamp(15px, 1.5vw, 20px); }
 @keyframes orgSlide {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -421,8 +430,8 @@ h2 span {
   .recognition-strip { padding: 38px 0 42px; }
   .strip-title { font-size: 14px; margin-bottom: 28px; }
   .org-slider-group { gap: 36px; }
-  .org-logo { font-size: 18px; }
-  .org-logo img { width: 25px; height: 25px; }
+  .org-logo span { font-size: 17px; }
+  .org-logo img { flex-basis: 30px; width: 30px; height: 30px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .org-slider-track { animation: none; }
@@ -1078,24 +1087,24 @@ footer span {
   <div class="org-slider" aria-label="Organisations recognising my security research">
 <div class="org-slider-track">
       <div class="org-slider-group">
-        <div class="org-logo has-mark" role="img" aria-label="NASA"><img src="https://cdn.simpleicons.org/nasa/FFFFFF" alt="" loading="lazy"><span>NASA</span></div>
-        <div class="org-logo has-mark" role="img" aria-label="Philips"><img src="https://cdn.simpleicons.org/philips/FFFFFF" alt="" loading="lazy"><span>Philips</span></div>
-        <div class="org-logo text-mark" role="img" aria-label="Ministry of Education"><span>Ministry of Education</span></div>
-        <div class="org-logo text-mark" role="img" aria-label="Leiden University"><span>Leiden University</span></div>
-        <div class="org-logo has-mark" role="img" aria-label="Qwilr"><img src="https://cdn.simpleicons.org/qwilr/FFFFFF" alt="" loading="lazy"><span>Qwilr</span></div>
-        <div class="org-logo text-mark" role="img" aria-label="KIT"><span>KIT</span></div>
-        <div class="org-logo has-mark" role="img" aria-label="Nokia"><img src="https://cdn.simpleicons.org/nokia/FFFFFF" alt="" loading="lazy"><span>Nokia</span></div>
-        <div class="org-logo has-mark" role="img" aria-label="LG"><img src="https://cdn.simpleicons.org/lg/FFFFFF" alt="" loading="lazy"><span>LG</span></div>
+        <div class="org-logo" role="img" aria-label="NASA"><img src="https://www.google.com/s2/favicons?domain=nasa.gov&amp;sz=128" alt="NASA logo" loading="lazy"><span>NASA</span></div>
+        <div class="org-logo" role="img" aria-label="Philips"><img src="https://www.google.com/s2/favicons?domain=philips.com&amp;sz=128" alt="Philips logo" loading="lazy"><span>Philips</span></div>
+        <div class="org-logo" role="img" aria-label="Ministry of Education"><img src="https://www.google.com/s2/favicons?domain=education.govt.nz&amp;sz=128" alt="Ministry of Education logo" loading="lazy"><span>Ministry of Education</span></div>
+        <div class="org-logo" role="img" aria-label="Leiden University"><img src="https://www.google.com/s2/favicons?domain=universiteitleiden.nl&amp;sz=128" alt="Leiden University logo" loading="lazy"><span>Leiden University</span></div>
+        <div class="org-logo" role="img" aria-label="Qwilr"><img src="https://www.google.com/s2/favicons?domain=qwilr.com&amp;sz=128" alt="Qwilr logo" loading="lazy"><span>Qwilr</span></div>
+        <div class="org-logo" role="img" aria-label="KIT"><img src="https://www.google.com/s2/favicons?domain=kit.edu&amp;sz=128" alt="KIT logo" loading="lazy"><span>KIT</span></div>
+        <div class="org-logo" role="img" aria-label="Nokia"><img src="https://www.google.com/s2/favicons?domain=nokia.com&amp;sz=128" alt="Nokia logo" loading="lazy"><span>Nokia</span></div>
+        <div class="org-logo" role="img" aria-label="LG"><img src="https://www.google.com/s2/favicons?domain=lg.com&amp;sz=128" alt="LG logo" loading="lazy"><span>LG</span></div>
       </div>
       <div class="org-slider-group" aria-hidden="true">
-        <div class="org-logo has-mark" role="img" aria-label="NASA"><img src="https://cdn.simpleicons.org/nasa/FFFFFF" alt="" loading="lazy"><span>NASA</span></div>
-        <div class="org-logo has-mark" role="img" aria-label="Philips"><img src="https://cdn.simpleicons.org/philips/FFFFFF" alt="" loading="lazy"><span>Philips</span></div>
-        <div class="org-logo text-mark" role="img" aria-label="Ministry of Education"><span>Ministry of Education</span></div>
-        <div class="org-logo text-mark" role="img" aria-label="Leiden University"><span>Leiden University</span></div>
-        <div class="org-logo has-mark" role="img" aria-label="Qwilr"><img src="https://cdn.simpleicons.org/qwilr/FFFFFF" alt="" loading="lazy"><span>Qwilr</span></div>
-        <div class="org-logo text-mark" role="img" aria-label="KIT"><span>KIT</span></div>
-        <div class="org-logo has-mark" role="img" aria-label="Nokia"><img src="https://cdn.simpleicons.org/nokia/FFFFFF" alt="" loading="lazy"><span>Nokia</span></div>
-        <div class="org-logo has-mark" role="img" aria-label="LG"><img src="https://cdn.simpleicons.org/lg/FFFFFF" alt="" loading="lazy"><span>LG</span></div>
+        <div class="org-logo" role="img" aria-label="NASA"><img src="https://www.google.com/s2/favicons?domain=nasa.gov&amp;sz=128" alt="NASA logo" loading="lazy"><span>NASA</span></div>
+        <div class="org-logo" role="img" aria-label="Philips"><img src="https://www.google.com/s2/favicons?domain=philips.com&amp;sz=128" alt="Philips logo" loading="lazy"><span>Philips</span></div>
+        <div class="org-logo" role="img" aria-label="Ministry of Education"><img src="https://www.google.com/s2/favicons?domain=education.govt.nz&amp;sz=128" alt="Ministry of Education logo" loading="lazy"><span>Ministry of Education</span></div>
+        <div class="org-logo" role="img" aria-label="Leiden University"><img src="https://www.google.com/s2/favicons?domain=universiteitleiden.nl&amp;sz=128" alt="Leiden University logo" loading="lazy"><span>Leiden University</span></div>
+        <div class="org-logo" role="img" aria-label="Qwilr"><img src="https://www.google.com/s2/favicons?domain=qwilr.com&amp;sz=128" alt="Qwilr logo" loading="lazy"><span>Qwilr</span></div>
+        <div class="org-logo" role="img" aria-label="KIT"><img src="https://www.google.com/s2/favicons?domain=kit.edu&amp;sz=128" alt="KIT logo" loading="lazy"><span>KIT</span></div>
+        <div class="org-logo" role="img" aria-label="Nokia"><img src="https://www.google.com/s2/favicons?domain=nokia.com&amp;sz=128" alt="Nokia logo" loading="lazy"><span>Nokia</span></div>
+        <div class="org-logo" role="img" aria-label="LG"><img src="https://www.google.com/s2/favicons?domain=lg.com&amp;sz=128" alt="LG logo" loading="lazy"><span>LG</span></div>
       </div>
     </div>
 
