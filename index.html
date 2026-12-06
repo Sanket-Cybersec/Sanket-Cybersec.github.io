@@ -1,68 +1,90 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#030805" />
-<meta name="description" content="Sanket J. Jagtap — Cybersecurity Researcher and Security Analyst." />
-<title>Sanket J. Jagtap — Cybersecurity Researcher</title>
-<style>
-:root{--bg:#030805;--panel:#08130c;--green:#8cff45;--lime:#c0ff70;--white:#eff7ee;--muted:#a3b1a3;--line:rgba(170,255,145,.16);--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}
-#particleCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.86;transition:opacity .5s}.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
-header{position:fixed;top:0;left:0;right:0;z-index:20;height:76px;padding:0 clamp(22px,6vw,90px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(190,255,175,.08);background:linear-gradient(180deg,rgba(2,8,4,.9),rgba(2,8,4,.48));backdrop-filter:blur(18px)}.brand{font:700 13px var(--mono);letter-spacing:.12em}.brand b{color:var(--green);font-weight:700}nav{display:flex;gap:clamp(14px,2.7vw,38px);align-items:center}nav a{font:10px var(--mono);letter-spacing:.12em;color:#b9c4b8;transition:.25s}nav a:hover{color:var(--green)}.nav-cta{border:1px solid rgba(140,255,69,.5);padding:11px 17px;border-radius:30px;color:var(--green)}
-main,footer{position:relative;z-index:2}.hero{min-height:100svh;display:flex;align-items:center;position:relative;padding:130px clamp(24px,9vw,140px) 95px;isolation:isolate}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 76% 48%,rgba(50,160,34,.12),transparent 42%),linear-gradient(90deg,#030805 0%,rgba(3,8,5,.96) 35%,rgba(3,8,5,.22) 78%,#030805 100%)}.hero-copy{max-width:650px;position:relative;z-index:3}.eyebrow,.section-kicker{font:10px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--green)}.eyebrow:before{content:"";display:inline-block;width:24px;height:1px;background:var(--green);vertical-align:middle;margin-right:12px}.hero h1{font-size:clamp(52px,8.3vw,112px);font-weight:400;letter-spacing:-.075em;line-height:.91;margin:28px 0 25px}.hero h1 span{display:block;color:var(--green)}.hero-sub{font-size:clamp(14px,1.35vw,17px);line-height:1.8;color:#b9c6b9;max-width:480px}.typed{font:11px var(--mono);color:#b7ff8b;margin-top:24px;min-height:18px}.cursor{animation:blink .8s steps(2) infinite}@keyframes blink{50%{opacity:0}}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}.pill{display:inline-flex;align-items:center;gap:12px;padding:13px 19px;border:1px solid rgba(180,255,160,.35);border-radius:40px;font:10px var(--mono);letter-spacing:.1em;transition:.25s}.pill.primary{background:var(--green);color:#071006;border-color:var(--green)}.pill:hover{transform:translateY(-3px);box-shadow:0 0 28px rgba(140,255,69,.17)}.scroll-hint{position:absolute;bottom:34px;left:clamp(24px,9vw,140px);font:9px var(--mono);letter-spacing:.2em;color:#91a091}.scroll-hint:after{content:"";display:inline-block;width:42px;height:1px;background:var(--green);vertical-align:middle;margin-left:14px;animation:line 1.8s ease-in-out infinite alternate}@keyframes line{to{width:76px}}
-.hero-index{position:absolute;right:6vw;bottom:42px;font:9px var(--mono);letter-spacing:.18em;color:#819181}.hero-index strong{color:var(--green);font-weight:400}
-.section{padding:clamp(80px,10vw,145px) clamp(24px,9vw,140px);border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(3,8,5,.72),rgba(3,8,5,.94));position:relative}.section-inner{max-width:1180px;margin:auto}.section h2{font-size:clamp(38px,6vw,76px);font-weight:400;letter-spacing:-.065em;line-height:.98;margin:18px 0 26px}.section h2 span{color:var(--green)}.lead{color:#aab8aa;line-height:1.85;font-size:15px;max-width:720px}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:9vw;align-items:center}.about-mark{min-height:310px;display:grid;place-items:center;position:relative;border:1px solid var(--line);border-radius:4px;background:radial-gradient(circle,rgba(68,190,40,.13),transparent 65%),rgba(6,18,9,.72);overflow:hidden}.about-mark:before,.about-mark:after{content:"";position:absolute;border:1px solid rgba(140,255,69,.17);border-radius:50%;width:220px;height:220px;animation:orbit 16s linear infinite}.about-mark:after{width:280px;height:280px;animation-direction:reverse;animation-duration:24s}@keyframes orbit{to{transform:rotate(360deg)}}.mark-core{font:clamp(48px,7vw,86px) var(--mono);color:var(--green);text-shadow:0 0 30px rgba(140,255,69,.38);z-index:1}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}.fact{border-top:1px solid var(--green);padding:16px 4px}.fact strong{display:block;font-size:18px;font-weight:500}.fact small{display:block;color:#8d9c8d;font:9px var(--mono);letter-spacing:.1em;margin-top:8px;text-transform:uppercase}
-.focus-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}.focus{background:#061009;padding:27px 22px;min-height:170px;transition:.3s}.focus:hover{background:#0b1c0d;transform:translateY(-4px)}.focus i{font:10px var(--mono);color:var(--green);font-style:normal}.focus h3{font-size:17px;font-weight:400;margin:28px 0 10px}.focus p{font-size:12px;line-height:1.7;color:#8f9d90;margin:0}
-.timeline{margin-top:44px;max-width:850px}.timeline-item{display:grid;grid-template-columns:150px 1fr;gap:30px;padding:25px 0;border-top:1px solid var(--line)}.timeline-item:last-child{border-bottom:1px solid var(--line)}.timeline-label{font:10px var(--mono);color:var(--green);letter-spacing:.12em}.timeline-item h3{font-size:21px;font-weight:400;margin:0 0 8px}.timeline-item p{font-size:13px;color:#9eac9f;line-height:1.7;margin:0}
-.recognition-intro{max-width:700px;color:#9eac9f;font-size:14px;line-height:1.8}.recognition-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px}.recognition{padding:25px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(13,32,15,.86),rgba(4,11,6,.9));min-height:185px;transition:.3s}.recognition:hover{border-color:rgba(140,255,69,.55);transform:translateY(-5px)}.recognition .num{font:10px var(--mono);color:var(--green)}.recognition h3{font-size:21px;font-weight:400;margin:30px 0 8px}.recognition p{font-size:12px;color:#9ba99b;line-height:1.7;margin:0}.recognition a{display:inline-block;margin-top:16px;font:9px var(--mono);color:var(--green);letter-spacing:.1em}
-.contact{padding:130px 24px;text-align:center;background:radial-gradient(ellipse at center,rgba(47,156,36,.16),transparent 58%),rgba(3,8,5,.92)}.contact h2{font-size:clamp(45px,8vw,100px);font-weight:400;letter-spacing:-.07em;margin:22px 0}.contact p{max-width:560px;margin:0 auto;color:#a6b4a7;line-height:1.8;font-size:14px}.contact .hero-actions{justify-content:center}footer{padding:25px 6vw;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);font:9px var(--mono);letter-spacing:.1em;color:#778477;background:#030805}footer b{color:var(--green);font-weight:400}
-.reveal{opacity:0;transform:translateY(35px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:translateY(0)}.menu-toggle{display:none;background:none;border:1px solid var(--line);color:var(--green);padding:9px 12px;border-radius:25px}
-@media(max-width:850px){nav{gap:14px}nav a{font-size:9px}.hero{padding-top:145px}.hero:before{background:linear-gradient(90deg,rgba(3,8,5,.96),rgba(3,8,5,.58)),radial-gradient(ellipse at 75% 45%,rgba(50,160,34,.18),transparent 48%)}.about-grid{grid-template-columns:1fr}.about-mark{min-height:230px}.focus-grid{grid-template-columns:repeat(2,1fr)}.recognition-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){header{height:66px}.menu-toggle{display:block}nav{display:none;position:absolute;top:65px;left:0;right:0;padding:20px 24px 25px;background:rgba(3,8,5,.97);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}nav.open{display:flex}.hero{min-height:92svh;padding:130px 24px 100px}.hero h1{font-size:clamp(52px,15vw,82px)}.hero-index{display:none}.scroll-hint{left:24px}.section{padding:85px 24px}.facts{grid-template-columns:1fr}.focus-grid,.recognition-grid{grid-template-columns:1fr}.timeline-item{grid-template-columns:1fr;gap:10px}.recognition{min-height:150px}.contact{padding:100px 24px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#031007">
+  <meta name="description" content="Sanket J. Jagtap — cybersecurity researcher, vulnerability assessment and responsible disclosure.">
+  <title>Sanket J. Jagtap — Cybersecurity Researcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<canvas id="particleCanvas" aria-hidden="true"></canvas><div class="grain"></div>
-<header><a class="brand" href="#home">SJJ<span style="color:var(--green)">_SEC</span></a><button class="menu-toggle" aria-label="Toggle navigation">MENU +</button><nav id="nav"><a href="#about">ABOUT</a><a href="#expertise">EXPERTISE</a><a href="#education">EDUCATION</a><a href="#recognition">RECOGNITION</a><a class="nav-cta" href="#contact">CONTACT ↗</a></nav></header>
-<main>
-<section class="hero" id="home"><div class="hero-copy"><div class="eyebrow">INDEPENDENT SECURITY RESEARCHER</div><h1>Defending<br>the digital<span>frontier.</span></h1><p class="hero-sub">I investigate digital systems, uncover security weaknesses and help make technology safer through thoughtful security research and responsible disclosure.</p><div class="typed"><span id="typed"></span><span class="cursor">_</span></div><div class="hero-actions"><a class="pill primary" href="#recognition">EXPLORE MY WORK ↗</a><a class="pill" href="https://www.linkedin.com/in/sanket-jagtap-b492541a6/" target="_blank" rel="noopener">LINKEDIN ↗</a></div></div><div class="scroll-hint">SCROLL TO EXPLORE</div><div class="hero-index">PORTFOLIO / <strong>2026</strong></div></section>
-<section class="section" id="about"><div class="section-inner about-grid"><div class="reveal"><div class="section-kicker">01 / ABOUT THE RESEARCHER</div><h2>Curiosity is the<br>first line of <span>defence.</span></h2><p class="lead">I am Sanket J. Jagtap, a cybersecurity professional and security researcher. My work focuses on identifying security weaknesses, conducting vulnerability assessments and contributing to the security of digital systems. I am particularly interested in web application security, infrastructure security, penetration testing and responsible disclosure.</p><div class="facts"><div class="fact"><strong>VAPT</strong><small>Security assessment</small></div><div class="fact"><strong>Research</strong><small>Responsible disclosure</small></div><div class="fact"><strong>Security</strong><small>Continuous learning</small></div></div></div><div class="about-mark reveal" aria-label="Animated abstract particle-inspired emblem"><div class="mark-core">SJJ<span style="color:#eff7ee">.</span></div></div></div></section>
-<section class="section" id="expertise"><div class="section-inner"><div class="section-kicker reveal">02 / AREAS OF FOCUS</div><h2 class="reveal">Explore the <span>attack surface.</span></h2><p class="lead reveal">A practical security mindset across applications, infrastructure and emerging technologies.</p><div class="focus-grid"><article class="focus reveal"><i>01 / WEB</i><h3>Web Application Security</h3><p>Application testing, authentication, authorization and common web vulnerabilities.</p></article><article class="focus reveal"><i>02 / API</i><h3>API Security</h3><p>Endpoint assessment, access control, business logic and API security testing.</p></article><article class="focus reveal"><i>03 / INFRA</i><h3>Infrastructure VAPT</h3><p>Infrastructure assessment, service exposure, configuration and vulnerability validation.</p></article><article class="focus reveal"><i>04 / RESEARCH</i><h3>Vulnerability Research</h3><p>Security investigation, responsible disclosure and communicating findings clearly.</p></article></div></div></section>
-<section class="section" id="education"><div class="section-inner"><div class="section-kicker reveal">03 / ACADEMIC BACKGROUND</div><h2 class="reveal">Built on <span>foundations.</span></h2><div class="timeline"><article class="timeline-item reveal"><div class="timeline-label">BACHELOR'S DEGREE</div><div><h3>B.E. — Computer Engineering</h3><p>Undergraduate education in computer engineering.</p></div></article><article class="timeline-item reveal"><div class="timeline-label">POSTGRADUATE DIPLOMA</div><div><h3>PG-DITISS</h3><p>Post Graduate Diploma in IT Infrastructure, Systems &amp; Security.</p></div></article><article class="timeline-item reveal"><div class="timeline-label">CERTIFICATION</div><div><h3>SC-900</h3><p>Microsoft Security, Compliance, and Identity Fundamentals.</p></div></article><article class="timeline-item reveal"><div class="timeline-label">CERTIFICATION</div><div><h3>CRT-COI</h3><p>Certified Red Team — CredOps Infiltrator.</p></div></article></div></div></section>
-<section class="section" id="recognition"><div class="section-inner"><div class="section-kicker reveal">04 / RESPONSIBLE DISCLOSURE</div><h2 class="reveal">Recognition &amp; <span>appreciation.</span></h2><p class="recognition-intro reveal">A selection of organisations that have acknowledged security research and responsible vulnerability disclosure.</p><div class="recognition-grid"><article class="recognition reveal"><div class="num">01 / UNITED STATES</div><h3>NASA</h3><p>Letter of Recognition for reporting a security vulnerability.</p></article><article class="recognition reveal"><div class="num">02 / SOUTH KOREA</div><h3>LG Electronics</h3><p>Letter of Appreciation from the Product Security Response Team.</p></article><article class="recognition reveal"><div class="num">03 / NETHERLANDS</div><h3>Philips</h3><p>Security research acknowledgement.</p></article><article class="recognition reveal"><div class="num">04 / NEW ZEALAND</div><h3>Ministry of Education</h3><p>Letter of appreciation for responsible vulnerability disclosure.</p></article><article class="recognition reveal"><div class="num">05 / NETHERLANDS</div><h3>Leiden University</h3><p>Letter of appreciation.</p></article><article class="recognition reveal"><div class="num">06 / GLOBAL</div><h3>Nokia</h3><p>Recognition in the Coordinated Vulnerability Disclosure Hall of Fame.</p><a href="https://www.nokia.com/we-are-nokia/security/products/cvd/hall-of-fame/" target="_blank" rel="noopener">VIEW PUBLIC LISTING ↗</a></article><article class="recognition reveal"><div class="num">07 / SECURITY RESEARCH</div><h3>Qwilr</h3><p>Acknowledgement for responsible security research and disclosure.</p><a href="https://product.qwilr.com/Security-Hall-of-Fame-eBToaufcTv0t" target="_blank" rel="noopener">VIEW HALL OF FAME ↗</a></article><article class="recognition reveal"><div class="num">08 / GERMANY</div><h3>KIT</h3><p>Letter of acknowledgement.</p></article></div></div></section>
-<section class="contact" id="contact"><div class="section-kicker reveal">05 / START A CONVERSATION</div><h2 class="reveal">Let's make the<br><span style="color:var(--green)">digital world safer.</span></h2><p class="reveal">Interested in cybersecurity, vulnerability research or responsible disclosure? Let's connect.</p><div class="hero-actions reveal"><a class="pill primary" href="https://www.linkedin.com/in/sanket-jagtap-b492541a6/" target="_blank" rel="noopener">CONNECT ON LINKEDIN ↗</a></div></section>
-</main><footer><span>SANKET J. JAGTAP / CYBERSECURITY RESEARCHER</span><span><b>RESEARCH. DISCOVER. DISCLOSE RESPONSIBLY.</b></span><span>© <span id="year"></span></span></footer>
-<script>
-// Typing line
-const phrases=["Hunting vulnerabilities before attackers find them.","Exploring the unknown. Securing the unseen.","Research. Discover. Disclose responsibly."];
-let phrase=0,pos=0,remove=false;const typed=document.getElementById('typed');
-function type(){const s=phrases[phrase];typed.textContent=s.slice(0,pos);if(!remove&&pos++>=s.length){remove=true;setTimeout(type,1450);return}if(remove&&pos--<=0){remove=false;phrase=(phrase+1)%phrases.length}setTimeout(type,remove?28:65)}type();
-document.getElementById('year').textContent=new Date().getFullYear();
-// Mobile navigation
-const toggle=document.querySelector('.menu-toggle'),nav=document.getElementById('nav');toggle.addEventListener('click',()=>nav.classList.toggle('open'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
-// Reveal content as it enters the viewport
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-// Procedural 3D particle sculpture: rotating point cloud, connected by fine filaments.
-// Scroll changes the sculpture from a loose organic cloud to a shield-like form and back.
-(()=>{const canvas=document.getElementById('particleCanvas'),ctx=canvas.getContext('2d');if(!ctx)return;let w=0,h=0,dpr=1,points=[],scroll=0,mx=0,my=0,raf=0;const N=1150,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function shape(i,mode){const t=i/N,phi=Math.acos(1-2*t),theta=Math.PI*(1+Math.sqrt(5))*i;let x=Math.cos(theta)*Math.sin(phi),y=Math.sin(theta)*Math.sin(phi),z=Math.cos(phi);if(mode===1){ // shield surface
- const yy=y;const width=(1-Math.max(-.15,yy))*.68+.12;x*=width;z*=width;y=yy*.92;
- }else if(mode===2){ // flowing abstract cloud
- const wave=Math.sin(theta*2.2+phi*3)*.17;x*=1+wave;y*=.82+wave*.5;z*=1+wave;
- }return{x,y,z}}
-function init(){dpr=Math.min(devicePixelRatio||1,1.7);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);points=Array.from({length:N},(_,i)=>({a:shape(i,0),b:shape(i,1),c:shape(i,2),seed:Math.random()*10,tw:Math.random()}))}function mix(a,b,t){return a+(b-a)*t}function smooth(t){return t*t*(3-2*t)}
-function draw(time){const sec=time*.00025;ctx.clearRect(0,0,w,h);const small=w<700,centerX=small?w*.72:w*.75,centerY=h*.50,scale=Math.min(w,h)*(small?.31:.38);const target=Math.min(1,scroll/1.0),mode=target<.52?0:target<1.45?1:2;let blend=target<.52?smooth(target/.52):target<1.45?smooth((target-.52)/.93):smooth(Math.min(1,(target-1.45)/.65));
-// Keep the hero object luminous but let it become more subtle deeper in the page.
-const pageFade=Math.max(.20,1-scroll*.18);ctx.globalCompositeOperation='lighter';const projected=[];
-for(let i=0;i<N;i++){const p=points[i];let q;if(mode===0)q={x:mix(p.a.x,p.b.x,blend),y:mix(p.a.y,p.b.y,blend),z:mix(p.a.z,p.b.z,blend)};else q={x:mix(p.b.x,p.c.x,blend),y:mix(p.b.y,p.c.y,blend),z:mix(p.b.z,p.c.z,blend)};
-const breathe=1+Math.sin(sec*4+p.seed)*.018;q.x*=breathe;q.y*=breathe;const rot=sec*.7+mx*.22,rx=q.x*Math.cos(rot)-q.z*Math.sin(rot),rz=q.x*Math.sin(rot)+q.z*Math.cos(rot);const tilt=my*.16+.10,ry=q.y*Math.cos(tilt)-rz*Math.sin(tilt),zz=q.y*Math.sin(tilt)+rz*Math.cos(tilt);const perspective=3.3/(3.3+zz*.48);const x=centerX+rx*scale*perspective,y=centerY+ry*scale*perspective;projected.push({x,y,z:zz,alpha:(.24+p.tw*.64)*perspective});}
-// Link nearby particles into a delicate mesh. Draw a subset for performance.
-ctx.lineWidth=.48;for(let i=0;i<N;i+=2){const p=projected[i];for(let j=i+1;j<Math.min(i+13,N);j+=3){const q=projected[j],dx=p.x-q.x,dy=p.y-q.y,dist=dx*dx+dy*dy;if(dist<=(small?1500:1900)){ctx.strokeStyle=`rgba(112,255,62,${(1-dist/(small?1500:1900))*.105*pageFade})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}}
-for(let i=0;i<N;i++){const p=projected[i],r=(.55+((p.z+1)*.55))*(p.alpha>.7?1.2:1);ctx.fillStyle=`rgba(157,255,75,${p.alpha*pageFade})`;ctx.shadowColor='rgba(100,255,42,.8)';ctx.shadowBlur=p.alpha>0.65?7:2;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill()}ctx.shadowBlur=0;ctx.globalCompositeOperation='source-over';if(!reduce)raf=requestAnimationFrame(draw)}
-function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;scroll=max>0?scrollY/max*2.15:0;canvas.style.opacity=String(Math.max(.18,.88-scroll*.24))}addEventListener('resize',init,{passive:true});addEventListener('scroll',onScroll,{passive:true});addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)*.8;my=(e.clientY/innerHeight-.5)*.7},{passive:true});init();onScroll();if(reduce)draw(0);else raf=requestAnimationFrame(draw);})();
-</script>
+  <header class="header">
+    <a class="logo" href="#home"><span class="logo-symbol">S</span><span>SANKET<span class="green">/SEC</span></span></a>
+    <nav id="nav"><a href="#about">About</a><a href="#expertise">Expertise</a><a href="#research">Research</a><a href="#recognition">Recognition</a></nav>
+    <a class="contact-link" href="#contact">CONTACT <span>↗</span></a>
+    <button class="menu" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="green-wash"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><b></b> CYBERSECURITY&nbsp; / &nbsp;VULNERABILITY RESEARCH</p>
+        <h1>Securing<br>the <em>digital</em><br>unknown<span>.</span></h1>
+        <p class="intro">I explore the hidden edges of technology — discovering vulnerabilities, understanding risk, and helping make digital systems stronger.</p>
+        <div class="actions"><a class="button" href="#research">Explore my work <span>↗</span></a><a class="quiet-link" href="https://www.linkedin.com/in/sanket-jagtap-b492541a6/" target="_blank" rel="noopener">LinkedIn profile ↗</a></div>
+        <div class="scroll-hint"><span>SCROLL TO EXPLORE</span><i></i><span>01 — 06</span></div>
+      </div>
+      <div class="brain-stage" id="brain-stage">
+        <canvas id="brain-canvas" aria-label="Animated green 3D particle brain"></canvas>
+        <div class="stage-glow"></div>
+        <div class="stage-meta"><span>NEURAL PARTICLE FIELD</span><span>LIVE / 3D</span></div>
+      </div>
+      <span class="side-note">INDEPENDENT SECURITY RESEARCHER&nbsp; · &nbsp;INDIA</span>
+    </section>
+
+    <section class="about section" id="about">
+      <div class="label">01 <span>— ABOUT</span></div>
+      <div class="two-col">
+        <h2>Curiosity is<br>the start of<br><em>every discovery.</em></h2>
+        <div class="body-copy"><p class="micro">THE PERSON BEHIND THE RESEARCH</p><p>I'm <strong>Sanket J. Jagtap</strong>, a cybersecurity professional focused on vulnerability assessment, security research and responsible disclosure.</p><p>My interests span web application security, API security, infrastructure testing and vulnerability management. I enjoy understanding how systems behave, where trust breaks down, and how security can be improved.</p><a class="line-link" href="#expertise">Explore my focus areas <span>↘</span></a></div>
+      </div>
+      <div class="facts"><div><b>VAPT</b><small>WEB · API · INFRA</small></div><div><b>Research</b><small>RESPONSIBLE DISCLOSURE</small></div><div><b>Mindset</b><small>DISCOVER · VALIDATE · IMPROVE</small></div></div>
+    </section>
+
+    <section class="interlude" id="expertise">
+      <div class="light-beam"></div>
+      <div class="interlude-copy"><p class="micro">02 — AREAS OF EXPERTISE</p><h2>See the system.<br>Understand the <em>risk.</em></h2><p>Practical security testing, thoughtful analysis and clear remediation guidance.</p></div>
+      <div class="orbit-art" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="orbit-dot"></div></div>
+      <div class="bottom-note"><span>SECURITY IS A PROCESS</span><span>IDENTIFY → VALIDATE → REMEDIATE</span></div>
+    </section>
+
+    <section class="capabilities section">
+      <div class="label">03 <span>— CAPABILITIES</span></div>
+      <p class="micro">WHERE I FOCUS</p><h2>Security from<br><em>every angle.</em></h2>
+      <div class="cards">
+        <article class="card"><small>01 / APPLICATION</small><div class="card-art app-art"><span class="app-ring"></span><b>01</b></div><h3>Web application security</h3><p>Authentication, authorization, session management, business logic and application-layer weaknesses.</p></article>
+        <article class="card"><small>02 / API</small><div class="card-art api-art"><i></i><i></i><i></i><span></span></div><h3>API security</h3><p>Endpoint discovery, access-control validation and OWASP API Security risks.</p></article>
+        <article class="card"><small>03 / INFRASTRUCTURE</small><div class="card-art infra-art"><i></i><i></i><i></i></div><h3>Infrastructure security</h3><p>Service exposure, secure configuration, TLS posture and vulnerability validation.</p></article>
+        <article class="card"><small>04 / RISK</small><div class="card-art risk-art"><i></i><i></i><i></i><i></i><i></i></div><h3>Vulnerability management</h3><p>Risk-based prioritisation, evidence-driven findings and actionable remediation guidance.</p></article>
+      </div>
+    </section>
+
+    <section class="research section" id="research">
+      <div class="label">04 <span>— SECURITY RESEARCH</span></div>
+      <div class="research-head"><div><p class="micro">RESPONSIBLE DISCLOSURE</p><h2>Small details.<br><em>Meaningful impact.</em></h2></div><p>Security research is a careful process: identify an issue, validate its impact, document evidence and communicate responsibly with the people who can fix it.</p></div>
+      <div class="research-panel"><div class="mesh-art"><div class="mesh-sphere"></div><span>ANALYSIS / 001</span></div><div class="research-copy"><small>FIELD NOTES / 001</small><h3>Responsible<br>vulnerability disclosure</h3><p>From initial discovery to clear technical evidence, I value a responsible process that helps product and security teams understand and address weaknesses.</p><a class="line-link" href="#recognition">View acknowledgements ↘</a></div></div>
+    </section>
+
+    <section class="recognition section" id="recognition">
+      <div class="label">05 <span>— RECOGNITION</span></div>
+      <div class="research-head"><div><p class="micro">ORGANISATIONS RECOGNISING MY SECURITY RESEARCH</p><h2>Curiosity with<br><em>real-world impact.</em></h2></div><p>Selected acknowledgements for responsible security research. Add public-safe copies of your letters in the documents folder before publishing.</p></div>
+      <div class="recognition-list" id="recognition-list"></div>
+    </section>
+
+    <section class="education section">
+      <div class="label">06 <span>— EDUCATION</span></div>
+      <div class="two-col"><div><p class="micro">THE FOUNDATION</p><h2>Built on<br><em>learning.</em></h2></div><div class="edu-list"><article><small>POSTGRADUATE DIPLOMA</small><h3>PG-DITISS</h3><p>Post Graduate Diploma in IT Infrastructure, Systems &amp; Security</p></article><article><small>BACHELOR'S DEGREE</small><h3>B.E. — Computer Engineering</h3><p>Engineering foundation in computing and technology.</p></article></div></div>
+    </section>
+
+    <section class="contact" id="contact"><div class="contact-orb"></div><p class="micro">HAVE A SECURITY CHALLENGE?</p><h2>Let's make<br>the digital world<br><em>safer.</em></h2><a class="button" href="https://www.linkedin.com/in/sanket-jagtap-b492541a6/" target="_blank" rel="noopener">Connect on LinkedIn <span>↗</span></a><small>RESEARCH · COLLABORATION · CONVERSATION</small></section>
+  </main>
+  <footer><a class="logo" href="#home"><span class="logo-symbol">S</span><span>SANKET<span class="green">/SEC</span></span></a><span>RESEARCH. DISCOVER. DISCLOSE RESPONSIBLY.</span><a href="#home">BACK TO TOP ↑</a><small>© <span id="year"></span> SANKET J. JAGTAP</small></footer>
+
+  <script type="module" src="script.js"></script>
 </body>
 </html>
