@@ -5,7 +5,7 @@
   HOW IT WORKS
   - The page is one fixed "stage". Scrolling only moves a timeline value `s` (in viewport-heights, 0..S_MAX).
   - Every scene (text, cards, glow, particles) is computed from `s` each frame.
-  - ONE particle system morphs between 6 shapes: 0 brain, 1 nebula, 2 wireframe head, 3 DNA helix, 4 beans, 5 blob.
+  - ONE particle system morphs between 6 shapes: 0 planet, 1 nebula, 2 wireframe head, 3 DNA helix, 4 beans, 5 blob.
   - To retime anything, edit the KF (keyframes) table or the scene windows in update().
 */
 (() => {
@@ -43,21 +43,18 @@ function noise(x, y, z) {
 const ridge = n => 1 - Math.abs(2 * n - 1);
 function sphereDir() { const u = r() * 2 - 1, a = r() * 6.2832, q = Math.sqrt(1 - u * u); return [q * Math.cos(a), u, q * Math.sin(a)]; }
 
-/* 0 — brain: lumpy two-hemisphere mass with gyri ridges + cerebellum */
-function brainPoint() {
-  const pick = r(); let cx = 0, cy = 0, cz = 0, sx = 1.18, sy = .84, sz = 1.0, part = 0;
-  if (pick > .9) { part = 1; sx = .56; sy = .32; sz = .42; cy = -.5; cz = -.62; }
-  else if (pick > .86) { part = 2; sx = .16; sy = .36; sz = .16; cy = -.72; cz = -.1; }
-  const d = sphereDir();
-  let x = cx + d[0] * sx, y = cy + d[1] * sy, z = cz + d[2] * sz;
-  if (part === 0) {
-    if (y < -.22) y = -.22 + (y + .22) * .55;
-    x += Math.sign(x || 1) * .035;
-    y -= .15 * Math.exp(-(x * x) / .009) * Math.max(0, y / sy);
+/* 0 — particle planet: dense spherical surface + tilted elliptical orbital rings */
+function planetPoint() {
+  if (r() < .245) {
+    const band = r() < .58 ? 0 : (r() < .5 ? 1 : 2), angle = r() * Math.PI * 2;
+    const radius = (band === 0 ? 1.62 : band === 1 ? 1.88 : 2.12) + gauss() * .02;
+    const x = Math.cos(angle) * radius, y = Math.sin(angle) * radius * (band === 2 ? .31 : .37), z = gauss() * .035;
+    const tilt = band === 1 ? -.34 : (band === 2 ? .25 : -.12);
+    return [x, y * Math.cos(tilt) - z * Math.sin(tilt), y * Math.sin(tilt) + z * Math.cos(tilt), 0, .35, .94];
   }
-  const g = .1 * ridge(noise(x * 2.7 + 4, y * 2.7, z * 2.7)) + .045 * ridge(noise(x * 6.3, y * 6.3 + 8, z * 6.3)) + .015 * noise(x * 14, y * 14, z * 14);
-  const k = (.9 + .1 * r());
-  return [(x + d[0] * g) * k, (y + d[1] * g) * k, (z + d[2] * g) * k, d[0], d[1], d[2]];
+  const d = sphereDir(), a = ridge(noise(d[0]*8+2,d[1]*8,d[2]*8)), b = ridge(noise(d[0]*17,d[1]*17+5,d[2]*17));
+  const radius = 1.02 + a*.035 + b*.012 + gauss()*.006;
+  return [d[0]*radius,d[1]*radius,d[2]*radius,d[0],d[1],d[2]];
 }
 
 /* 1 — nebula: scattered stars + curling green wisps */
@@ -130,7 +127,7 @@ function blobPoint() {
 const SH = Array.from({ length: 6 }, () => new Float32Array(N * 3));
 const NRM = new Float32Array(N * 3), RS = new Float32Array(N * 2);
 for (let i = 0; i < N; i++) {
-  const b = brainPoint(); SH[0].set(b.slice(0, 3), i * 3); NRM.set(b.slice(3), i * 3);
+  const b = planetPoint(); SH[0].set(b.slice(0, 3), i * 3); NRM.set(b.slice(3), i * 3);
   SH[1].set(nebulaPoint(), i * 3); SH[2].set(headPoint(), i * 3); SH[3].set(helixPoint(), i * 3);
   SH[4].set(beanPoint(), i * 3); SH[5].set(blobPoint(), i * 3);
   RS[i * 2] = r(); RS[i * 2 + 1] = .8 + r() * 1.6;
@@ -205,9 +202,9 @@ const DOTS = { a: .9, keep: .5, sc: 1.7, neon: .45, size: .8, spin: .15 };
 const HELIX = { a: .85, keep: .6, sc: 1, neon: .7, size: .9, spin: .35 };
 const BEAN = { a: 1, keep: .5, y: .5, sc: .8, neon: 1, size: 1, spin: .45 };
 const KF = [
-  K(0, 0, { x: .55, sc: 1.15, spin: .55, rz: .18, size: 1.7 }),
-  K(.5, 0, { x: .55, sc: 1.15, spin: .55, rz: .18, size: 1.7 }),
-  K(1.15, 0, { x: 0, sc: 1.4, spin: .55, rz: .1, size: 1.7 }),
+  K(0, 0, { x: .12, sc: 1.12, spin: .34, rz: -.12, size: 1.8, jit: .009 }),
+  K(.5, 0, { x: .12, sc: 1.12, spin: .34, rz: -.12, size: 1.8, jit: .009 }),
+  K(1.15, 0, { x: 0, sc: 1.32, spin: .38, rz: -.08, size: 1.8, jit: .009 }),
   K(2.0, 1, { a: .85, keep: .55, sc: 1.15, neon: .55, size: .9 }),
   K(3.0, 1, { a: .55, keep: .4, sc: 1.15, neon: .4, size: .8 }),
   K(3.9, 2, HEAD), K(4.7, 2, HEAD),
