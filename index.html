@@ -1,90 +1,94 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#031007">
-  <meta name="description" content="Sanket J. Jagtap — cybersecurity researcher, vulnerability assessment and responsible disclosure.">
-  <title>Sanket J. Jagtap — Cybersecurity Researcher</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#020904">
+<meta name="description" content="Sanket J. Jagtap — Cybersecurity researcher, vulnerability assessment and responsible disclosure.">
+<title>Sanket J. Jagtap — Security Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="header">
-    <a class="logo" href="#home"><span class="logo-symbol">S</span><span>SANKET<span class="green">/SEC</span></span></a>
-    <nav id="nav"><a href="#about">About</a><a href="#expertise">Expertise</a><a href="#research">Research</a><a href="#recognition">Recognition</a></nav>
-    <a class="contact-link" href="#contact">CONTACT <span>↗</span></a>
-    <button class="menu" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
-  </header>
+<div class="ambient"></div>
+<header class="topbar">
+  <a class="wordmark" href="#home"><span class="mark">S</span><span>SANKET<span class="wordmark-green">/SEC</span></span></a>
+  <nav id="navigation"><a href="#about">About</a><a href="#expertise">Expertise</a><a href="#research">Research</a><a href="#recognition">Recognition</a></nav>
+  <a class="header-cta" href="#contact">Contact me <b>↗</b></a>
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><i></i><i></i></button>
+</header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="green-wash"></div>
-      <div class="hero-copy">
-        <p class="eyebrow"><b></b> CYBERSECURITY&nbsp; / &nbsp;VULNERABILITY RESEARCH</p>
-        <h1>Securing<br>the <em>digital</em><br>unknown<span>.</span></h1>
-        <p class="intro">I explore the hidden edges of technology — discovering vulnerabilities, understanding risk, and helping make digital systems stronger.</p>
-        <div class="actions"><a class="button" href="#research">Explore my work <span>↗</span></a><a class="quiet-link" href="https://www.linkedin.com/in/sanket-jagtap-b492541a6/" target="_blank" rel="noopener">LinkedIn profile ↗</a></div>
-        <div class="scroll-hint"><span>SCROLL TO EXPLORE</span><i></i><span>01 — 06</span></div>
-      </div>
-      <div class="brain-stage" id="brain-stage">
-        <canvas id="brain-canvas" aria-label="Animated green 3D particle brain"></canvas>
-        <div class="stage-glow"></div>
-        <div class="stage-meta"><span>NEURAL PARTICLE FIELD</span><span>LIVE / 3D</span></div>
-      </div>
-      <span class="side-note">INDEPENDENT SECURITY RESEARCHER&nbsp; · &nbsp;INDIA</span>
-    </section>
+<!-- One continuous GPU particle stage morphs as the visitor scrolls. -->
+<div class="particle-world" aria-hidden="true">
+  <canvas id="particle-canvas"></canvas>
+  <div class="particle-vignette"></div>
+  <div class="world-glow"></div>
+</div>
 
-    <section class="about section" id="about">
-      <div class="label">01 <span>— ABOUT</span></div>
-      <div class="two-col">
-        <h2>Curiosity is<br>the start of<br><em>every discovery.</em></h2>
-        <div class="body-copy"><p class="micro">THE PERSON BEHIND THE RESEARCH</p><p>I'm <strong>Sanket J. Jagtap</strong>, a cybersecurity professional focused on vulnerability assessment, security research and responsible disclosure.</p><p>My interests span web application security, API security, infrastructure testing and vulnerability management. I enjoy understanding how systems behave, where trust breaks down, and how security can be improved.</p><a class="line-link" href="#expertise">Explore my focus areas <span>↘</span></a></div>
-      </div>
-      <div class="facts"><div><b>VAPT</b><small>WEB · API · INFRA</small></div><div><b>Research</b><small>RESPONSIBLE DISCLOSURE</small></div><div><b>Mindset</b><small>DISCOVER · VALIDATE · IMPROVE</small></div></div>
-    </section>
+<main>
+<section class="hero screen-section" id="home" data-scene="0">
+  <div class="hero-copy">
+    <p class="eyebrow"><i></i> CYBER SECURITY &nbsp; / &nbsp; VULNERABILITY RESEARCH</p>
+    <h1>Defending<br>the <em>Digital</em><br>Frontier<span>.</span></h1>
+    <p class="hero-description">I explore the hidden edges of technology — discovering vulnerabilities, understanding risk, and helping make digital systems stronger.</p>
+    <div class="hero-actions"><a class="white-pill" href="#about">Explore my work <b>↗</b></a><a class="quiet-link" href="https://www.linkedin.com/in/sanket-jagtap-b492541a6/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+  </div>
+  <div class="hero-caption"><span>SCROLL TO EXPLORE</span><i></i><span>01 — 06</span></div>
+  <div class="hero-side">INDEPENDENT SECURITY RESEARCHER · INDIA</div>
+  <div class="hero-object-label">ORGANIC PARTICLE FORMATION <span>● LIVE</span></div>
+</section>
 
-    <section class="interlude" id="expertise">
-      <div class="light-beam"></div>
-      <div class="interlude-copy"><p class="micro">02 — AREAS OF EXPERTISE</p><h2>See the system.<br>Understand the <em>risk.</em></h2><p>Practical security testing, thoughtful analysis and clear remediation guidance.</p></div>
-      <div class="orbit-art" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="orbit-dot"></div></div>
-      <div class="bottom-note"><span>SECURITY IS A PROCESS</span><span>IDENTIFY → VALIDATE → REMEDIATE</span></div>
-    </section>
+<section class="about screen-section" id="about" data-scene="1">
+  <div class="section-top"><span>01 / ABOUT</span><span>THE PERSON BEHIND THE RESEARCH</span></div>
+  <div class="about-layout">
+    <h2>Curiosity<br>moves the<br><em>world forward.</em></h2>
+    <div class="copy-block"><p class="micro">A LITTLE ABOUT ME</p><p>I'm <strong>Sanket J. Jagtap</strong>, a cybersecurity professional and independent security researcher focused on vulnerability assessment, security research and responsible disclosure.</p><p>My interests span web application security, API security, infrastructure testing and vulnerability management. I enjoy understanding how systems fail — and helping teams make them stronger.</p><a class="text-arrow" href="#expertise">Explore expertise <b>↘</b></a></div>
+  </div>
+  <div class="about-bottom"><span>VAPT / WEB · API · INFRA</span><span>RESEARCH / RESPONSIBLE DISCLOSURE</span><span>APPROACH / DISCOVER · VALIDATE · IMPROVE</span></div>
+</section>
 
-    <section class="capabilities section">
-      <div class="label">03 <span>— CAPABILITIES</span></div>
-      <p class="micro">WHERE I FOCUS</p><h2>Security from<br><em>every angle.</em></h2>
-      <div class="cards">
-        <article class="card"><small>01 / APPLICATION</small><div class="card-art app-art"><span class="app-ring"></span><b>01</b></div><h3>Web application security</h3><p>Authentication, authorization, session management, business logic and application-layer weaknesses.</p></article>
-        <article class="card"><small>02 / API</small><div class="card-art api-art"><i></i><i></i><i></i><span></span></div><h3>API security</h3><p>Endpoint discovery, access-control validation and OWASP API Security risks.</p></article>
-        <article class="card"><small>03 / INFRASTRUCTURE</small><div class="card-art infra-art"><i></i><i></i><i></i></div><h3>Infrastructure security</h3><p>Service exposure, secure configuration, TLS posture and vulnerability validation.</p></article>
-        <article class="card"><small>04 / RISK</small><div class="card-art risk-art"><i></i><i></i><i></i><i></i><i></i></div><h3>Vulnerability management</h3><p>Risk-based prioritisation, evidence-driven findings and actionable remediation guidance.</p></article>
-      </div>
-    </section>
+<section class="transition-section screen-section" id="expertise" data-scene="2">
+  <div class="transition-copy"><p class="micro">02 / SECURITY PRACTICE</p><h2>Know your assets.<br>Understand your <em>risks.</em></h2><p>Security begins with visibility — and grows through careful testing, validation and action.</p><a class="white-pill" href="#capabilities">Explore capabilities <b>↗</b></a></div>
+  <div class="scan-beam"></div>
+  <div class="scan-caption">ASSET VISIBILITY / CONTINUOUS ANALYSIS</div>
+</section>
 
-    <section class="research section" id="research">
-      <div class="label">04 <span>— SECURITY RESEARCH</span></div>
-      <div class="research-head"><div><p class="micro">RESPONSIBLE DISCLOSURE</p><h2>Small details.<br><em>Meaningful impact.</em></h2></div><p>Security research is a careful process: identify an issue, validate its impact, document evidence and communicate responsibly with the people who can fix it.</p></div>
-      <div class="research-panel"><div class="mesh-art"><div class="mesh-sphere"></div><span>ANALYSIS / 001</span></div><div class="research-copy"><small>FIELD NOTES / 001</small><h3>Responsible<br>vulnerability disclosure</h3><p>From initial discovery to clear technical evidence, I value a responsible process that helps product and security teams understand and address weaknesses.</p><a class="line-link" href="#recognition">View acknowledgements ↘</a></div></div>
-    </section>
+<section class="capabilities screen-section" id="capabilities" data-scene="3">
+  <div class="section-top"><span>03 / CAPABILITIES</span><span>AREAS OF FOCUS</span></div>
+  <h2>Security from<br><em>every angle.</em></h2>
+  <div class="capability-list">
+    <article><span>01</span><div><h3>Web application security</h3><p>Authentication, authorization, session management, business logic and application-layer weaknesses.</p></div><b>↗</b></article>
+    <article><span>02</span><div><h3>API security</h3><p>Endpoint discovery, access-control validation and OWASP API Security risks.</p></div><b>↗</b></article>
+    <article><span>03</span><div><h3>Infrastructure security</h3><p>Service exposure, secure configuration, TLS posture and vulnerability validation.</p></div><b>↗</b></article>
+    <article><span>04</span><div><h3>Vulnerability management</h3><p>Risk-based prioritisation, evidence-driven findings and actionable remediation guidance.</p></div><b>↗</b></article>
+  </div>
+</section>
 
-    <section class="recognition section" id="recognition">
-      <div class="label">05 <span>— RECOGNITION</span></div>
-      <div class="research-head"><div><p class="micro">ORGANISATIONS RECOGNISING MY SECURITY RESEARCH</p><h2>Curiosity with<br><em>real-world impact.</em></h2></div><p>Selected acknowledgements for responsible security research. Add public-safe copies of your letters in the documents folder before publishing.</p></div>
-      <div class="recognition-list" id="recognition-list"></div>
-    </section>
+<section class="research screen-section" id="research" data-scene="4">
+  <div class="section-top"><span>04 / SECURITY RESEARCH</span><span>RESPONSIBLE DISCLOSURE</span></div>
+  <div class="research-content"><p class="micro">FIELD NOTES / 001</p><h2>Small details.<br><em>Meaningful impact.</em></h2><p>Security research is a careful process: identify an issue, validate its impact, document evidence and communicate responsibly with the people who can fix it.</p><a class="text-arrow" href="#recognition">View acknowledgements <b>↘</b></a></div>
+  <div class="research-stamp">DISCOVER<br>VALIDATE<br>DISCLOSE</div>
+</section>
 
-    <section class="education section">
-      <div class="label">06 <span>— EDUCATION</span></div>
-      <div class="two-col"><div><p class="micro">THE FOUNDATION</p><h2>Built on<br><em>learning.</em></h2></div><div class="edu-list"><article><small>POSTGRADUATE DIPLOMA</small><h3>PG-DITISS</h3><p>Post Graduate Diploma in IT Infrastructure, Systems &amp; Security</p></article><article><small>BACHELOR'S DEGREE</small><h3>B.E. — Computer Engineering</h3><p>Engineering foundation in computing and technology.</p></article></div></div>
-    </section>
+<section class="recognition screen-section" id="recognition" data-scene="5">
+  <div class="section-top"><span>05 / RECOGNITION</span><span>RESPONSIBLE SECURITY RESEARCH</span></div>
+  <div class="recognition-heading"><h2>Research that<br><em>makes a difference.</em></h2><p>Selected acknowledgements for responsible vulnerability research.</p></div>
+  <div class="recognition-list" id="recognition-list"></div>
+</section>
 
-    <section class="contact" id="contact"><div class="contact-orb"></div><p class="micro">HAVE A SECURITY CHALLENGE?</p><h2>Let's make<br>the digital world<br><em>safer.</em></h2><a class="button" href="https://www.linkedin.com/in/sanket-jagtap-b492541a6/" target="_blank" rel="noopener">Connect on LinkedIn <span>↗</span></a><small>RESEARCH · COLLABORATION · CONVERSATION</small></section>
-  </main>
-  <footer><a class="logo" href="#home"><span class="logo-symbol">S</span><span>SANKET<span class="green">/SEC</span></span></a><span>RESEARCH. DISCOVER. DISCLOSE RESPONSIBLY.</span><a href="#home">BACK TO TOP ↑</a><small>© <span id="year"></span> SANKET J. JAGTAP</small></footer>
+<section class="education screen-section" id="education" data-scene="6">
+  <div class="section-top"><span>06 / EDUCATION</span><span>THE FOUNDATION</span></div>
+  <div class="education-layout"><h2>Built on<br><em>learning.</em></h2><div class="education-items"><article><small>POSTGRADUATE DIPLOMA</small><h3>PG-DITISS</h3><p>Post Graduate Diploma in IT Infrastructure, Systems &amp; Security</p></article><article><small>BACHELOR'S DEGREE</small><h3>B.E. — Computer Engineering</h3><p>Engineering foundation in computing and technology.</p></article></div></div>
+</section>
 
-  <script type="module" src="script.js"></script>
+<section class="contact screen-section" id="contact" data-scene="7">
+  <p class="micro">HAVE A SECURITY CHALLENGE?</p><h2>Let's make<br>the digital world<br><em>safer.</em></h2>
+  <a class="white-pill" href="https://www.linkedin.com/in/sanket-jagtap-b492541a6/" target="_blank" rel="noopener">Connect on LinkedIn <b>↗</b></a>
+  <small>RESEARCH · COLLABORATION · CONVERSATION</small>
+</section>
+</main>
+<footer><a class="wordmark" href="#home"><span class="mark">S</span><span>SANKET<span class="wordmark-green">/SEC</span></span></a><span>RESEARCH. DISCOVER. DISCLOSE RESPONSIBLY.</span><a href="#home">BACK TO TOP ↑</a><small>© <span id="year"></span> SANKET J. JAGTAP</small></footer>
+<script type="module" src="script.js"></script>
 </body>
 </html>
