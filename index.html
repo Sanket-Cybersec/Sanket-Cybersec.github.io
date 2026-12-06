@@ -4,38 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#010503">
-<meta name="description" content="Sanket J. Jagtap — Cybersecurity researcher focused on vulnerability assessment, security research and responsible disclosure.">
-<title>Sanket J. Jagtap — Security Research</title>
+<meta name="description" content="Sanket J. Jagtap — Cybersecurity Researcher, Ethical Hacker & Responsible Disclosure Contributor.">
+<title>Sanket J. Jagtap Cybersecurity Research &amp; Responsible Disclosure</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <!-- ============ BACKGROUND / FX LAYERS ============ -->
 <div class="bg bg-hero"></div>
 <div class="bg bg-swirl"></div>
-<div class="glow glow-top"></div>
-<div class="glow glow-bottom"></div>
-<div class="beam"></div>
-<div class="face-back"></div>
 <canvas id="net" aria-hidden="true"></canvas>
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <!-- ============ FIXED UI ============ -->
 <header class="topbar">
-  <a class="logo" href="#" data-goto="0" aria-label="Sanket Security — home">
+  <a class="logo" href="#hero" data-goto="0" aria-label="Sanket Security — home">
     <svg viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1h6l5 6-5 6H1l5-6z"/><path d="M21 1h-6l-5 6 5 6h6l-5-6z"/></svg>
     <span>SANKET<b>SEC</b></span>
   </a>
-  <a class="pill glass" href="#" data-goto="10.4">Contact me <span class="dot"><svg viewBox="0 0 12 12"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></a>
+  <a class="pill glass" href="#contact" data-goto="16.3">Let's Connect <span class="dot"><svg viewBox="0 0 12 12"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></a>
 </header>
 
 <nav class="dock" aria-label="Primary">
-  <a href="#" data-goto="0" data-range="0,5"><i></i>Home</a>
-  <a href="#" data-goto="6.7" data-range="5,8.2">Services <em>+</em></a>
-  <a href="#" data-goto="8.5" data-range="8.2,10.1">Research</a>
-  <a href="#" data-goto="10.4" data-range="10.1,13">Contact</a>
+  <a href="#hero" data-goto="0" data-range="0,4.6"><i></i>Home</a>
+  <a href="#recognitions" data-goto="5.2" data-range="4.6,11.45">Recognitions &amp; Appreciations</a>
+  <a href="#academic" data-goto="12.1" data-range="11.45,12.95">Academic Background</a>
+  <a href="#certifications" data-goto="13.6" data-range="12.95,14.45">Certifications</a>
+  <a href="#about" data-goto="15.0" data-range="14.45,15.85">About Me</a>
+  <a href="#contact" data-goto="16.3" data-range="15.85,20">Contact</a>
 </nav>
 
 <!-- ============ SCENES ============ -->
@@ -44,13 +42,13 @@
 <!-- 01 HERO -->
 <section class="scene" id="hero" aria-label="Introduction">
   <div class="hero-l">
-    <p class="tag">[ CYBER SECURITY ]</p>
-    <h1><span class="ln"><span>Defending</span></span><span class="ln"><span>the Digital</span></span></h1>
-    <a class="pill white" href="#" data-goto="10.4">Contact me <span class="dot"><svg viewBox="0 0 12 12"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></a>
+    <p class="tag">[ SECURITY RESEARCH ]</p>
+    <h1><span class="ln"><span>Uncovering</span></span><span class="ln"><span>Hidden Risk.</span></span></h1>
+    <a class="pill white" href="#recognitions" data-goto="5.2">View Recognitions <span class="dot"><svg viewBox="0 0 12 12"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></a>
   </div>
   <div class="hero-r">
-    <h1 class="grad"><span class="ln"><span>on</span></span><span class="ln"><span>the Frontier.</span></span></h1>
-    <p class="small">I explore the hidden edges of technology — discovering vulnerabilities, understanding risk, and helping make digital systems stronger.</p>
+    <h1 class="grad"><span class="ln"><span>Securing</span></span><span class="ln"><span>by Disclosure.</span></span></h1>
+    <p class="small">Independent cybersecurity researcher &amp; </p>
   </div>
   <div class="hint"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M6 1v10M2 7l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> Scroll to explore</div>
 </section>
@@ -59,115 +57,196 @@
 <section class="scene" id="know" aria-label="Security practice">
   <div class="know-l">
     <h2 class="scrub" data-scrub="know">Know your systems, weaknesses, and <i class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.6"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg></i> risks. Fix them before attackers do.</h2>
-    <a class="pill white know-btn" href="#" data-goto="8.5">Explore my work <span class="dot"><svg viewBox="0 0 12 12"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></a>
+    <a class="pill white know-btn" href="#recognitions" data-goto="5.2">Explore recognitions <span class="dot"><svg viewBox="0 0 12 12"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></a>
   </div>
   <div class="know-r">
-    <p class="tag">[ VAPT ]</p>
+    <p class="tag">[ VAPT &amp; RESEARCH ]</p>
     <p class="small">Web, API and infrastructure assessments — evidence-driven findings, risk-based prioritisation and actionable remediation guidance.</p>
   </div>
 </section>
 
-<!-- 03 FACE-SCAN CARD -->
-<section class="scene" id="face" aria-label="Attack surface mapping">
-  <div class="face-front">
-    <div class="brk"><b></b><b></b><b></b><b></b><span class="scanline"></span></div>
-    <div class="face-label"><small>01 — DISCOVER</small><span>ATTACK SURFACE MAPPING</span></div>
+<!-- 03 TAILORED TRANSITION -->
+<section class="scene" id="tailored" aria-label="Research impact">
+  <h2 class="center scrub" data-scrub="tailored">Recognised security <i class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></i> research across global organisations</h2>
+</section>
+
+<!-- ========================================================================
+     04 RECOGNITIONS & APPRECIATIONS
+     >>> TO ADD / EDIT RECOGNITIONS: Open script.js and edit `RECOGNITIONS`
+     >>> Cards, numbering, modal viewer, dots & scrolling logos auto-update!
+     ======================================================================== -->
+<section class="scene" id="recognitions" aria-label="Recognitions and Appreciations">
+  <div class="rec-header">
+    <p class="tag">[ RECOGNITIONS &amp; APPRECIATIONS ]</p>
+    <p class="rec-sub">Responsible vulnerability disclosures acknowledged by international organisations</p>
+  </div>
+
+  <!-- Auto-populated from `RECOGNITIONS` in script.js -->
+  <div class="stage3d" id="rec-stage"></div>
+
+  <div class="rec-controls" aria-label="Recognition card navigation">
+    <button type="button" class="rec-nav-btn" id="rec-prev" aria-label="Previous recognition">←</button>
+    <div class="rec-dots" id="rec-dots"></div>
+    <button type="button" class="rec-nav-btn" id="rec-next" aria-label="Next recognition">→</button>
   </div>
 </section>
 
-<!-- 04 TAILORED -->
-<section class="scene" id="tailored" aria-label="Research approach">
-  <h2 class="center scrub" data-scrub="tailored">Tailored security <i class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.500-7-4.500-7-9V6z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8.500 12l2.500 2.500 4.500-5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></i> research for modern systems</h2>
-</section>
+<!-- ========================================================================
+     05 ORGANISATIONS RECOGNISING MY SECURITY RESEARCH — SCROLLING CAROUSEL
+     >>> TO ADD A NEW COMPANY LOGO:
+         1) If it is a new recognition, add it to `RECOGNITIONS` in script.js
+            (it automatically appears here too!).
+         2) To add a logo ONLY to this scrolling bar, add it to
+            `EXTRA_CAROUSEL_LOGOS` in script.js.
+     ======================================================================== -->
+<section class="scene" id="organisations" aria-label="Organisations Recognising My Security Research">
+  <div class="org-wrap">
+    <p class="org-heading">// ORGANISATIONS RECOGNISING MY SECURITY RESEARCH</p>
+    <p class="small center-p org-sub">Click any organisation to jump directly to its recognition card.</p>
 
-<!-- 05 CAPABILITY CARDS -->
-<section class="scene" id="cards" aria-label="Capabilities">
-  <div class="stage3d">
-    <article class="gcard"><header><svg class="gi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16" fill="none" stroke="currentColor" stroke-width="1"/></svg><span>[ 1.0 ]</span></header><h3>Web application security</h3><p>Authentication, authorization, session management, business logic and application-layer weaknesses.</p></article>
-    <article class="gcard"><header><svg class="gi" viewBox="0 0 24 24"><path d="M7 7l-4 5 4 5M17 7l4 5-4 5M14 5l-4 14" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>[ 2.0 ]</span></header><h3>API security</h3><p>Endpoint discovery, access-control validation and OWASP API Security risks — tested the way attackers would.</p></article>
-    <article class="gcard"><header><svg class="gi" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.500" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="4" y="14" width="16" height="6" rx="1.500" fill="none" stroke="currentColor" stroke-width="1.200"/><circle cx="7.500" cy="7" r=".9" fill="currentColor"/><circle cx="7.500" cy="17" r=".9" fill="currentColor"/></svg><span>[ 3.0 ]</span></header><h3>Infrastructure security</h3><p>Service exposure, secure configuration, TLS posture and vulnerability validation across your estate.</p></article>
+    <div class="marquee-shell" aria-label="Recognising organisations carousel">
+      <!-- Auto-populated (with seamless infinite loop) from script.js -->
+      <div class="marquee-track" id="marquee-track"></div>
+    </div>
   </div>
 </section>
 
-<!-- 06 ABOUT + BENTO -->
-<section class="scene" id="about" aria-label="About">
-  <div class="about-col">
-    <h2 class="center scrub" data-scrub="about">I am <i class="ic"><svg viewBox="0 0 28 24"><path d="M1 12h6l2.500-7 4 14 3-9 1.500 2H27" fill="none" stroke="currentColor" stroke-width="1.300"/></svg></i> an independent cyber security researcher</h2>
-    <p class="small center-p">I'm <strong>Sanket J. Jagtap</strong> — focused on vulnerability assessment, security research and responsible disclosure. My interests span web application security, API security, infrastructure testing and vulnerability management. I enjoy understanding how systems fail, and helping teams make them stronger.</p>
-
-    <div class="bento">
-      <article class="bc b1">
-        <svg class="art" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d8a35"/><stop offset="1" stop-color="#07401a"/></linearGradient></defs><rect width="400" height="220" fill="url(#gA)"/><g fill="none" stroke="#d6ffd0" stroke-opacity=".55" stroke-width="1"><path d="M40 120l120-60 140 70-120 60z"/><path d="M160 60l60-30 140 70"/><path d="M100 150l120 60"/></g><g fill="#38e04c" fill-opacity=".85"><path d="M250 92l26-13 26 13-26 13z"/><path d="M180 128l22-11 22 11-22 11z"/></g><g fill="#a8ff8a"><path d="M250 92l26 13v14l-26-13z" fill-opacity=".5"/></g></svg>
-        <small>[ 1.0 ]</small><p class="lab">SECURITY RESEARCH</p><h4>I provide assessments for your digital security needs</h4>
+<!-- 06 ACADEMIC BACKGROUND -->
+<section class="scene" id="academic" aria-label="Academic Background">
+  <div class="acad-wrap">
+    <p class="tag center-t">[ ACADEMIC BACKGROUND ]</p>
+    <h2 class="center scrub" data-scrub="academic">Technical <i class="ic"><svg viewBox="0 0 24 24"><path d="M4 9l8-4 8 4-8 4-8-4z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 11v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></i> foundation</h2>
+    <div class="acad-grid">
+      <article class="acad-card">
+        <div class="acad-top">
+          <span class="acad-idx">[ 01 ]</span>
+          <span class="acad-badge">POST-GRADUATE DIPLOMA</span>
+        </div>
+        <h3>PG-DITISS</h3>
+        <p class="acad-desc">Post Graduation Diploma In IT Infrastructure, Systems &amp; Security</p>
       </article>
-      <article class="bc b2">
-        <svg class="art dev" viewBox="0 0 220 120" aria-hidden="true"><defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16301c"/><stop offset="1" stop-color="#010301"/></linearGradient></defs><path d="M20 70l90-45 90 45-90 45z" fill="url(#gB)" stroke="#6fe06f" stroke-opacity=".55"/><path d="M20 70v10l90 45 90-45V70" fill="#020502" stroke="#6fe06f" stroke-opacity=".4"/></svg>
-        <small>[ 2.0 ]</small><p class="lab">I STAY UP-TO-DATE</p><h4>Focused on staying ahead of the curve of emerging threats</h4>
-      </article>
-      <article class="bc b3">
-        <svg class="art" viewBox="0 0 160 190" aria-hidden="true"><defs><radialGradient id="orb"><stop offset="0" stop-color="#e9ff7a"/><stop offset="1" stop-color="#2fbf2f"/></radialGradient></defs><path d="M15 0C40 60 30 130 70 190M145 0C120 60 130 130 90 190" fill="none" stroke="#9cff8a" stroke-opacity=".45" stroke-width="1.200"/><circle cx="80" cy="60" r="14" fill="url(#orb)"/><circle cx="62" cy="96" r="10" fill="url(#orb)"/><circle cx="96" cy="112" r="12" fill="url(#orb)"/><circle cx="78" cy="148" r="9" fill="#7ad24a"/><circle cx="108" cy="78" r="6" fill="#ff5a4a" fill-opacity=".8"/></svg>
-        <small>[ 3.0 ]</small><p class="lab bot">APPROACH</p><p class="para">Discover · Validate · Improve. Every finding is evidenced, risk-rated and paired with practical remediation guidance.</p>
-      </article>
-      <article class="bc b4">
-        <span class="chip"><svg viewBox="0 0 12 12" width="9" height="9"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> Independent researcher</span>
-        <svg class="art eye" viewBox="0 0 160 110" aria-hidden="true"><path d="M10 55C35 18 125 18 150 55 125 92 35 92 10 55z" fill="none" stroke="#43f04e" stroke-width="2.200"/><circle cx="80" cy="55" r="19" fill="none" stroke="#43f04e" stroke-width="2.200"/><circle cx="80" cy="55" r="7" fill="#43f04e"/><circle cx="52" cy="86" r="17" fill="#04210c" stroke="#43f04e" stroke-width="2"/><path d="M45 87v-7a7 7 0 0114 0v7M44 87h16v10H44z" fill="none" stroke="#c6ff6a" stroke-width="1.600"/></svg>
-        <small>[ 4.0 ]</small><p class="lab">HOW I CAN HELP</p><h4>I'm here to assist you in safeguarding your digital assets</h4>
-      </article>
-      <article class="bc b5">
-        <small>[ 5.0 ]</small><p class="lab">RECOGNITION</p>
-        <p class="para">Acknowledged for responsible vulnerability disclosure by</p>
-        <ul class="awards"><li>NASA</li><li>LG Electronics</li><li>Philips</li><li>Ministry of Education</li><li>Leiden University</li><li>Qwilr</li><li>KIT</li><li>Nokia</li></ul>
-        <svg class="art leaf" viewBox="0 0 120 90" aria-hidden="true"><path d="M20 60c-4-30 18-48 50-46 20 2 32 14 28 34-4 22-30 34-52 26-14-5-24-8-26-14z" fill="none" stroke="#43f04e" stroke-width="2.400"/><circle cx="14" cy="70" r="12" fill="#2f9a3a"/><circle cx="104" cy="22" r="11" fill="#6bd24a"/></svg>
+      <article class="acad-card">
+        <div class="acad-top">
+          <span class="acad-idx">[ 02 ]</span>
+          <span class="acad-badge">BACHELOR OF ENGINEERING</span>
+        </div>
+        <h3>B.E. (Computer Engineering)</h3>
+        <p class="acad-desc">Core Computer Science, Systems &amp; Engineering</p>
       </article>
     </div>
-
-    <section class="recognition" id="recognition" aria-label="Organisations recognising my security research">
-      <p class="recognition-kicker">// ORGANISATIONS RECOGNISING MY SECURITY RESEARCH</p>
-      <div class="recognition-track">
-        <article class="recognition-card"><span class="recognition-mark mark-leiden">LU</span><strong>Leiden University</strong></article>
-        <article class="recognition-card"><span class="recognition-mark mark-qwilr">Q</span><strong>Qwilr</strong></article>
-        <article class="recognition-card"><span class="recognition-mark mark-kit">KIT</span><strong>KIT</strong></article>
-        <article class="recognition-card"><span class="recognition-mark mark-nokia">N</span><strong>Nokia</strong></article>
-        <article class="recognition-card"><span class="recognition-mark mark-lg">LG</span><strong>LG Electronics</strong></article>
-        <article class="recognition-card"><span class="recognition-mark mark-nasa">NASA</span><strong>NASA</strong></article>
-        <article class="recognition-card"><span class="recognition-mark mark-philips">P</span><strong>Philips</strong></article>
-        <article class="recognition-card"><span class="recognition-mark mark-moe">NZ</span><strong>Ministry of Education</strong></article>
-      </div>
-    </section>
-    <section class="appreciations" aria-label="Letters of appreciation and recognition">
-      <div class="appreciations-heading"><p class="tag">[ RESEARCH RECOGNITION ]</p><h3>Appreciation &amp; recognition</h3><p class="small">Acknowledgements received for responsible vulnerability disclosure and security research.</p></div>
-      <div class="appreciation-grid">
-        <article class="appreciation-card"><div class="appreciation-top"><span class="appreciation-symbol lg-symbol">LG</span><span class="appreciation-type">LETTER OF APPRECIATION</span></div><h4>LG Electronics</h4><p>Recognised by the LG Electronics Product Security Response Team for responsibly reporting a security vulnerability.</p><span class="appreciation-foot">PRODUCT SECURITY RESPONSE TEAM</span></article>
-        <article class="appreciation-card"><div class="appreciation-top"><span class="appreciation-symbol nasa-symbol">NASA</span><span class="appreciation-type">LETTER OF RECOGNITION</span></div><h4>NASA</h4><p>Recognition for identifying and responsibly reporting a security vulnerability in a NASA domain.</p><span class="appreciation-foot">RESPONSIBLE SECURITY RESEARCH</span></article>
-      </div>
-    </section>
   </div>
 </section>
 
-<!-- 07 CONTACT -->
+<!-- ========================================================================
+     07 CERTIFICATIONS
+     >>> TO ADD A NEW CERTIFICATION: Open script.js and add 1 block to
+         `CERTIFICATIONS` at the top of the file. No HTML editing needed!
+     ======================================================================== -->
+<section class="scene" id="certifications" aria-label="Certifications">
+  <div class="cert-wrap">
+    <p class="tag center-t">[ CERTIFICATIONS ]</p>
+    <h2 class="center scrub" data-scrub="certifications">Verified <i class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></i> credentials</h2>
+    <!-- Auto-populated from `CERTIFICATIONS` in script.js -->
+    <div class="cert-grid" id="cert-grid"></div>
+  </div>
+</section>
+
+<!-- 08 ABOUT ME -->
+<section class="scene" id="about" aria-label="About Me">
+  <div class="about-col">
+    <p class="tag center-t about-tag">[ ABOUT ME ]</p>
+    <h2 class="center scrub" data-scrub="about">I am <i class="ic"><svg viewBox="0 0 28 24"><path d="M1 12h6l2.5-7 4 14 3-9 1.5 2H27" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></i> a cybersecurity researcher &amp; ethical hacker</h2>
+    <p class="small center-p about-lead">I'm <strong>Sanket J. Jagtap</strong> a cybersecurity professional and independent vulnerability researcher dedicated to identifying security weaknesses before they can be exploited. With hands-on experience in vulnerability assessment and penetration testing across web applications, APIs, and infrastructure, I am committed to responsible disclosure and making digital ecosystems safer and more resilient.</p>
+  </div>
+</section>
+
+<!-- 09 CONTACT — LET'S CONNECT -->
 <section class="scene" id="contact" aria-label="Contact">
   <div class="contact-c">
-    <h2 class="center scrub" data-scrub="contact">Contact me Today <i class="ic"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4" fill="none" stroke="currentColor" stroke-width="1.200"/></svg></i></h2>
-    <p class="small center-p">Have a security challenge? Whenever you need a second pair of eyes — research, assessment or collaboration — I'm just a message away.</p>
-    <a class="pill white" href="https://www.linkedin.com/in/sanket-jagtap-b492541a6/" target="_blank" rel="noopener">Connect on LinkedIn <span class="dot"><svg viewBox="0 0 12 12"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></a>
+    <span class="connect-status"><i></i>SECURE CHANNEL // OPEN FOR COLLABORATION</span>
+    <p class="tag">[ CONNECT ]</p>
+    <h2 class="center scrub" data-scrub="contact">LET'S CONNECT<span class="cursor">_</span></h2>
+    <p class="small center-p">Interested in cybersecurity, vulnerability research, and responsible disclosure.</p>
+    <a class="pill white linkedin-cta" href="https://www.linkedin.com/in/sanket-jagtap-b492541a6/" target="_blank" rel="noopener noreferrer">
+      <svg class="li-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+      <span>Connect on LinkedIn</span>
+      <span class="dot"><svg viewBox="0 0 12 12"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
+    </a>
   </div>
 </section>
 
-<!-- 08 FOOTER -->
+<!-- 10 FOOTER -->
 <section class="scene" id="foot" aria-label="Footer">
   <div class="foot-grid">
-    <h2 class="scrub foot-h" data-scrub="foot">SANKET J. JAGTAP — <span class="dim">security research, <i class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6z" fill="none" stroke="currentColor" stroke-width="1.300"/></svg></i> disclosed responsibly</span></h2>
+    <h2 class="scrub foot-h" data-scrub="foot">SANKET J. JAGTAP — <span class="dim">security research, <i class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></i> disclosed responsibly</span></h2>
     <div class="cols">
-      <div><p class="tag">[ SERVICES ]</p><ul><li>Web application security</li><li>API security</li><li>Infrastructure security</li><li>Vulnerability management</li></ul></div>
-      <div><p class="tag">[ EXPLORE ]</p><ul><li><a href="#" data-goto="0">Home</a></li><li><a href="#" data-goto="8.5">Research</a></li><li><a href="#" data-goto="9.2">Recognition</a></li><li><a href="#" data-goto="10.4">Contact</a></li></ul>
-        <p class="tag mt">[ CONNECT ]</p><ul><li><a href="https://www.linkedin.com/in/sanket-jagtap-b492541a6/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
-      <div><p class="tag">[ EDUCATION ]</p><ul><li>PG-DITISS<br><small>IT Infrastructure, Systems &amp; Security</small></li><li>B.E. — Computer Engineering</li></ul></div>
+      <div>
+        <p class="tag">[ FOCUS AREAS ]</p>
+        <ul>
+          <li>Vulnerability research</li>
+          <li>Web application security</li>
+          <li>AI &amp; infrastructure VAPT</li>
+        </ul>
+      </div>
+      <div>
+        <p class="tag">[ EXPLORE ]</p>
+        <ul>
+          <li><a href="#hero" data-goto="0">Home</a></li>
+          <li><a href="#recognitions" data-goto="5.2">Recognitions &amp; Appreciations</a></li>
+          <li><a href="#academic" data-goto="12.1">Academic Background</a></li>
+          <li><a href="#certifications" data-goto="13.6">Certifications</a></li>
+          <li><a href="#about" data-goto="15.0">About Me</a></li>
+          <li><a href="#contact" data-goto="16.3">Contact</a></li>
+        </ul>
+        <p class="tag mt">[ CONNECT ]</p>
+        <ul><li><a href="https://www.linkedin.com/in/sanket-jagtap-b492541a6/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li></ul>
+      </div>
+      <div>
+        <p class="tag">[ ACADEMIC BACKGROUND ]</p>
+        <ul>
+          <li>PG-DITISS<br><small>Post Graduate Diploma In IT Infrastructure, Systems &amp; Security</small></li>
+          <li>B.E. (Computer Engineering</li>
+        </ul>
+      </div>
     </div>
     <div class="legal"><span>© <span id="year"></span> Sanket J. Jagtap</span><span>Research. Discover. Disclose responsibly.</span></div>
   </div>
 </section>
 
 </main>
+
+<!-- ============ RECOGNITION DOCUMENT VIEWER MODAL ============ -->
+<div class="rec-modal" id="rec-modal" role="dialog" aria-modal="true" aria-labelledby="modal-org" hidden>
+  <div class="rec-modal-backdrop" data-close-modal></div>
+  <div class="rec-modal-panel">
+    <button type="button" class="rec-modal-close" data-close-modal aria-label="Close recognition viewer">×</button>
+    <div class="modal-head-row">
+      <img class="modal-logo" id="modal-logo" src="" alt="">
+      <p class="tag" id="modal-index">[ RECOGNITION ]</p>
+    </div>
+    <h3 id="modal-org">Organisation</h3>
+    <p class="modal-award" id="modal-award">Award Title</p>
+    <p class="modal-desc" id="modal-desc"></p>
+
+    <div class="modal-doc-box">
+      <div class="modal-doc-meta">
+        <span class="doc-badge" id="modal-doc-type">PDF DOCUMENT</span>
+        <span class="doc-path" id="modal-doc-path">assets/recognitions/...</span>
+      </div>
+      <div class="modal-actions">
+        <a href="#" class="pill white" id="modal-doc-btn" target="_blank" rel="noopener noreferrer">
+          <span>Open Supporting Document</span>
+          <span class="dot"><svg viewBox="0 0 12 12"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
+        </a>
+        <a href="#" class="pill glass" id="modal-ext-btn" target="_blank" rel="noopener noreferrer">
+          <span>Official Recognition Link</span>
+          <span class="dot"><svg viewBox="0 0 12 12"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
+        </a>
+      </div>
+      <p class="modal-note" id="modal-note"></p>
+    </div>
+  </div>
+</div>
 
 <div class="scroller" aria-hidden="true"></div>
 <script src="script.js"></script>
