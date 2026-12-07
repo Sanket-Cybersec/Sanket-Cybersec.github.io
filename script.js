@@ -53,6 +53,7 @@ const RECOGNITIONS = [
   },
   {
     id: 'moe-nz',
+    short: 'MoE NZ',
     org: 'Ministry of Education, New Zealand',
     carouselName: 'Ministry of Education – New Zealand',
     logo: 'https://www.education.govt.nz/themes/custom/moe/logo.svg',
@@ -92,6 +93,7 @@ const RECOGNITIONS = [
   },
   {
     id: 'kit',
+    short: 'KIT',
     org: 'KIT — Karlsruhe Institute of Technology',
     carouselName: 'KIT – Karlsruhe Institute of Technology',
     logo: 'https://upload.wikimedia.org/wikipedia/commons/3/3a/Logo_KIT.svg',
@@ -118,6 +120,7 @@ const RECOGNITIONS = [
   },
   {
     id: 'lg',
+    short: 'LG',
     org: 'LG Electronics',
     carouselName: 'LG Electronics',
     logo: 'https://upload.wikimedia.org/wikipedia/commons/b/bf/LG_logo_%282015%29.svg',
@@ -218,6 +221,30 @@ const REC_MAP = Object.fromEntries(
 /* ======================================================================
    Dynamic DOM Rendering (Recognitions, Scrolling Logo Carousel, Certifications)
    ====================================================================== */
+/* Logo loader: primary URL -> fallback URL -> generated monogram (never a broken image) */
+function monogram(rec) {
+  const raw = rec.short || (rec.org || '').split(/[\s—,–-]+/)[0] || '?';
+  const txt = raw.slice(0, 8).replace(/[<>&"']/g, '');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 48"><text x="80" y="31" text-anchor="middle" font-family="Inter Tight,Arial,sans-serif" font-weight="600" font-size="${txt.length > 5 ? 20 : 26}" letter-spacing="1" fill="#0b3d1a">${txt}</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+function attachLogo(img, rec) {
+  const chain = [rec.logo, rec.logoFallback].filter(Boolean);
+  let i = 0;
+  img.onerror = () => {
+    i++;
+    if (i < chain.length) { img.src = chain[i]; }
+    else { img.onerror = null; img.src = monogram(rec); }
+  };
+  img.src = chain.length ? chain[0] : monogram(rec);
+}
+const canProbe = location.protocol === 'http:' || location.protocol === 'https:';
+async function assetExists(url) {
+  if (!url || !canProbe) return true;               // file:// can't be probed -> assume OK
+  try { return (await fetch(url, { method: 'HEAD', cache: 'no-store' })).ok; }
+  catch (e) { return true; }                         // offline / blocked -> don't block the user
+}
+
 const ARROW_SVG = '<svg viewBox="0 0 12 12"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
 
 function renderRecognitions() {
@@ -231,7 +258,7 @@ function renderRecognitions() {
     art.dataset.recId = rec.id;
     art.innerHTML = `
       <header>
-        <img class="rec-card-logo" src="${rec.logo}" referrerpolicy="no-referrer" alt="${rec.org} logo">
+        <img class="rec-card-logo" referrerpolicy="no-referrer" decoding="async" width="120" height="48" alt="${rec.org} logo">
         <span>[ ${info.index} ]</span>
       </header>
       <p class="rec-award">${rec.award}</p>
@@ -244,10 +271,7 @@ function renderRecognitions() {
         </button>
       </div>
     `;
-    const img = art.querySelector('.rec-card-logo');
-    if (rec.logoFallback) {
-      img.onerror = () => { img.onerror = null; img.src = rec.logoFallback; };
-    }
+    attachLogo(art.querySelector('.rec-card-logo'), rec);
     stage.appendChild(art);
   });
 }
@@ -260,6 +284,7 @@ function renderCarousel() {
   const items = [
     ...RECOGNITIONS.map(r => ({
       name: r.carouselName || r.org,
+      short: r.short,
       logo: r.logo,
       logoFallback: r.logoFallback,
       jumpRec: r.id,
@@ -293,13 +318,10 @@ function renderCarousel() {
         if (isClone) el.tabIndex = -1;
       }
       el.innerHTML = `
-        <div class="org-logo-box"><img src="${item.logo}" referrerpolicy="no-referrer" alt="${isClone ? '' : item.name + ' logo'}"></div>
+        <div class="org-logo-box"><img referrerpolicy="no-referrer" decoding="async" width="176" height="50" alt="${isClone ? '' : item.name + ' logo'}"></div>
         <span class="org-name">${item.name}</span>
       `;
-      const img = el.querySelector('img');
-      if (item.logoFallback) {
-        img.onerror = () => { img.onerror = null; img.src = item.logoFallback; };
-      }
+      attachLogo(el.querySelector('img'), { logo: item.logo, logoFallback: item.logoFallback, short: item.short, org: item.name });
       grp.appendChild(el);
     });
     return grp;
@@ -318,7 +340,7 @@ function renderCertifications() {
 
     let actionsHTML = '';
     if (cert.certificateUrl) {
-      actionsHTML += `<a class="cert-link-btn" href="${cert.certificateUrl}" target="_blank" rel="noopener noreferrer"><span>View Certificate</span>${ARROW_SVG}</a>`;
+      actionsHTML += `<a class="cert-link-btn" data-probe="${cert.certificateUrl}" href="${cert.certificateUrl}" target="_blank" rel="noopener noreferrer"><span>View Certificate</span>${ARROW_SVG}</a>`;
     }
     if (cert.verifyUrl) {
       actionsHTML += `<a class="cert-link-btn secondary" href="${cert.verifyUrl}" target="_blank" rel="noopener noreferrer"><span>Verify Credential</span>${ARROW_SVG}</a>`;
@@ -340,6 +362,13 @@ function renderCertifications() {
     `;
     grid.appendChild(card);
   });
+  // Flag certificate files that are not uploaded yet instead of sending visitors to a 404 page
+  $$('[data-probe]', grid).forEach(a => assetExists(a.dataset.probe).then(ok => {
+    if (ok) return;
+    a.classList.add('is-missing'); a.setAttribute('aria-disabled', 'true'); a.removeAttribute('href'); a.removeAttribute('target');
+    a.title = 'Certificate file not uploaded yet — add it at ' + a.dataset.probe;
+    a.querySelector('span').textContent = 'Certificate coming soon';
+  }));
 }
 
 renderRecognitions();
@@ -350,8 +379,12 @@ renderCertifications();
    Timeline & Viewport Setup
    ====================================================================== */
 const params = new URLSearchParams(location.search);
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionMQ = matchMedia('(prefers-reduced-motion: reduce)');
+let reduced = motionMQ.matches;
+motionMQ.addEventListener && motionMQ.addEventListener('change', e => { reduced = e.matches; document.documentElement.classList.toggle('reduced', reduced); });
+document.documentElement.classList.toggle('reduced', reduced);
 const mobile = matchMedia('(max-width:760px)').matches;
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 const N = +params.get('particles') || (mobile ? 45000 : 88000);
 
 const REC_START = 5.20;
@@ -359,7 +392,9 @@ const REC_END = 9.30;
 const S_MAX = 18.05;
 const cardScrollPos = idx => CARD_COUNT <= 1 ? REC_START : REC_START + (idx / (CARD_COUNT - 1)) * (REC_END - REC_START);
 
-let W = innerWidth, H = innerHeight, DPR = Math.min(devicePixelRatio || 1, 1.75);
+let W = innerWidth, H = innerHeight, UH = innerHeight;   // UH = stable scroll unit (ignores mobile URL-bar height jitter)
+let DPR = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.75);
+let drawN = N;                                          // adaptive particle budget
 const scroller = $('.scroller');
 
 /* ======================================================================
@@ -402,34 +437,56 @@ function sphereDir() {
   return [q * Math.cos(a), u, q * Math.sin(a)];
 }
 
-/* 0 — SATURN */
-function saturnPoint() {
+/* 0 — JUPITER (refined)
+   Banded gas giant: turbulent belts & zones, Great Spot, faint ring system and four orbiting moons.
+   Tweak RING_SHARE (0 = no rings) or MOON_SHARE below. body tone 0..1, spot 2..3 (see shader). */
+const RING_SHARE = 0.05, MOON_SHARE = 0.007;
+const MOONS = [ { rad: 2.42, size: .030 }, { rad: 2.95, size: .026 }, { rad: 3.55, size: .042 }, { rad: 4.15, size: .038 } ]
+  .map((m, i) => ({ ...m, a0: i * 1.9 + 0.6, speed: 0.44 / Math.pow(m.rad, 1.25) }));
+const SPOT = { lat: -0.40, lon: 1.05, rx: .34, ry: .115 };
+
+function jupiterTone(d) {
+  const lat = Math.asin(d[1]), lon = Math.atan2(d[2], d[0]);
+  // warp latitude so belt edges look turbulent rather than ruled
+  const w = lat + 0.040 * (noise(d[0] * 5.0 + 3, d[1] * 12.0, d[2] * 5.0) - 0.5) * 2 + 0.010 * Math.sin(lon * 7 + lat * 26);
+  let t = 0.56 + 0.27 * Math.sin(w * 17.0 + 0.5) + 0.13 * Math.sin(w * 41.0 + 1.3)
+        + 0.20 * (ridge(noise(d[0] * 9.0, d[1] * 30.0, d[2] * 9.0)) - 0.5);
+  t += 0.18 * Math.exp(-Math.pow(w / 0.14, 2));          // bright equatorial zone
+  t *= 1 - 0.38 * Math.pow(Math.abs(d[1]), 3);           // darker polar caps
+  t = clamp(t, 0.10, 1.0);
+  // Great Spot: dark collar then bright core, with the belt swirled around it
+  let dl = lon - SPOT.lon; dl = Math.atan2(Math.sin(dl), Math.cos(dl));
+  const ex = dl / SPOT.rx, ey = (lat - SPOT.lat) / SPOT.ry, e2 = ex * ex + ey * ey;
+  if (e2 < 1.0) return { tone: 2.0 + clamp(1.15 - e2 * 0.9, 0, 1), spot: true };
+  if (e2 < 1.9) t *= 0.55 + 0.45 * (e2 - 1.0) / 0.9;
+  return { tone: t, spot: false };
+}
+
+function saturnPoint() {            // (name kept so the keyframe tables below still read the same)
   const pick = r();
-  if (pick < 0.70) {
-    const d = sphereDir();
-    const isHalo = pick > 0.64;
-    const rad = isHalo ? (0.98 + r() * 0.08) : (0.90 + r() * 0.065);
-    const rx = rad * 1.0, ry = rad * 0.90, rz = rad * 1.0;
-    const band = 0.018 * Math.sin(d[1] * 18.0) + 0.016 * ridge(noise(d[0] * 4.5, d[1] * 8.0, d[2] * 4.5));
-    const x = d[0] * (rx + band);
-    const y = d[1] * (ry + band * 0.6);
-    const z = d[2] * (rz + band);
-    const bandTone = 0.62 + 0.38 * (0.5 + 0.5 * Math.sin(d[1] * 14.0 + 0.6));
-    return [x, y, z, d[0], d[1], d[2], 0.0, bandTone];
-  } else {
-    const bandPick = r();
-    let rad;
-    if (bandPick < 0.14)      rad = 1.24 + r() * 0.16;
-    else if (bandPick < 0.56) rad = 1.42 + r() * 0.32;
-    else if (bandPick < 0.91) rad = 1.83 + r() * 0.30;
-    else                      rad = 2.19 + r() * 0.06;
-    const ang = r() * 6.2831853;
-    const x = Math.cos(ang) * rad;
-    const z = Math.sin(ang) * rad;
-    const y = gauss() * 0.014;
-    const orbSpeed = 0.44 / Math.pow(rad, 1.25);
-    return [x, y, z, 0, 1, 0, 1.0, orbSpeed];
+  if (pick < MOON_SHARE) {
+    const m = MOONS[(r() * MOONS.length) | 0];
+    const cx = Math.cos(m.a0) * m.rad, cz = Math.sin(m.a0) * m.rad;
+    const d = sphereDir(), k = Math.cbrt(r()) * m.size;
+    return [cx + d[0] * k, d[1] * k, cz + d[2] * k, 0, 1, 0, 2.0, m.speed];
   }
+  if (pick < MOON_SHARE + RING_SHARE) {
+    const bandPick = r();
+    let rad, thick = 0.008;
+    if (bandPick < 0.30)      { rad = 1.30 + r() * 0.22; thick = 0.05; }      // diffuse halo ring
+    else if (bandPick < 0.86) { rad = 1.52 + r() * 0.26; }                    // main ring
+    else                      { rad = 1.82 + r() * 0.50; thick = 0.02; }      // gossamer
+    const ang = r() * 6.2831853;
+    return [Math.cos(ang) * rad, gauss() * thick, Math.sin(ang) * rad, 0, 1, 0, 1.0, 0.44 / Math.pow(rad, 1.25)];
+  }
+  // rejection-sample by tone: dark belts get fewer particles, bright zones more (density = visible banding)
+  let d, jt, tries = 0;
+  do { d = sphereDir(); jt = jupiterTone(d); } while (!jt.spot && ++tries < 6 && r() > 0.16 + 0.84 * Math.pow(jt.tone, 1.4));
+  const isHalo = r() < 0.035;
+  const lift = isHalo ? (0.045 + r() * 0.04) : ((jt.tone > 1.5 ? 0.012 : (jt.tone - 0.5) * 0.034) + (r() - .5) * 0.02);
+  const rad = 0.935 + r() * 0.045 + lift;
+  // oblate: Jupiter's polar radius is ~93.5% of its equatorial radius
+  return [d[0] * rad, d[1] * rad * 0.935, d[2] * rad, d[0], d[1], d[2], 0.0, isHalo ? 0.55 : jt.tone];
 }
 
 /* 1 — Nebula */
@@ -581,16 +638,18 @@ void main(){
   float s = aR.x, t = uTime;
   vec3 satP = a0;
   vec3 satN = aN;
-  float isRing = aRing.x;
+  float isOrb  = step(0.5, aRing.x);     // ring or moon
+  float isMoon = step(1.5, aRing.x);
+  float body   = 1.0 - isOrb;
 
   if(uWa.x > 0.001){
-    float ang = (isRing > 0.5) ? (t * aRing.y) : (t * 0.14);
+    float ang = (isOrb > 0.5) ? (t * aRing.y) : (t * 0.14);
     float ca = cos(ang), sa = sin(ang);
     satP = vec3(a0.x * ca - a0.z * sa, a0.y, a0.x * sa + a0.z * ca);
-    if(isRing < 0.5){
+    if(isOrb < 0.5){
       satN = vec3(aN.x * ca - aN.z * sa, aN.y, aN.x * sa + aN.z * ca);
     } else {
-      satP.y += sin(ang * 3.0 + s * 25.0) * 0.008;
+      satP.y += sin(ang * 3.0 + s * 25.0) * 0.008 * (1.0 - isMoon);
     }
   }
 
@@ -603,32 +662,44 @@ void main(){
   gl_Position = c;
 
   float vis = clamp((uKeep - s) * 30.0, 0.0, 1.0);
-  float ringScale = mix(1.0, 0.88, isRing * uWa.x);
-  gl_PointSize = clamp(aR.y * uSize * ringScale * uDpr * (5.3 / max(c.w, 0.5)), 1.0, 9.0);
 
-  vec3 lightDir = normalize(vec3(-0.38, 0.72, 0.58));
+  // ---- planet shading -------------------------------------------------
+  vec3 lightDir = normalize(vec3(-0.50, 0.46, 0.72));
   vec3 n = normalize(uRot * satN);
-  float diff = clamp(dot(n, lightDir) * 0.52 + 0.48, 0.0, 1.0);
-  float rim = pow(1.0 - abs(n.z), 2.2) * 0.55;
+  float tone  = aRing.y;
+  float spotM = step(1.5, tone) * body;
+  float bt    = mix(tone, clamp(tone - 2.0, 0.0, 1.0), spotM);
 
-  float satLight = diff * (0.72 + 0.28 * aRing.y) + rim;
-  if(isRing > 0.5){
-    vec3 rotRingP = uRot * satP;
-    float shadow = smoothstep(-0.35, 0.55, dot(normalize(rotRingP), lightDir));
-    float frontBoost = clamp((6.0 - c.w) * 0.35 + 0.85, 0.55, 1.25);
-    satLight = (0.45 + 0.55 * shadow) * frontBoost;
-  }
+  // hide the far hemisphere so the globe reads as a solid, lit sphere
+  float facing = smoothstep(-0.10, 0.30, n.z);
+  float solid  = mix(1.0, 0.05 + 0.95 * facing, body * uWa.x);
 
-  float light = mix(0.74, clamp(satLight, 0.15, 1.25), uWa.x);
-  float tw = 0.80 + 0.20 * sin(t * 2.2 + s * 100.0);
+  float ndl  = dot(n, lightDir);
+  float diff = smoothstep(-0.30, 0.95, ndl);                 // soft terminator
+  float limb = pow(1.0 - clamp(n.z, 0.0, 1.0), 2.6);         // atmospheric rim light
+  float bodyLight = diff * (0.16 + 0.92 * bt) + limb * 0.30 * diff + 0.04;
 
-  vec3 planetCol = mix(vec3(0.02, 0.22, 0.06), vec3(0.54, 1.0, 0.34), pow(clamp(light, 0.0, 1.0), 1.45) * 1.18);
-  vec3 ringCol   = mix(vec3(0.14, 0.76, 0.20), vec3(0.76, 1.0, 0.42), clamp(light, 0.0, 1.0));
-  vec3 moss = mix(planetCol, ringCol, isRing * uWa.x);
+  float orbLight = 0.55 + 0.45 * smoothstep(-0.35, 0.55, dot(normalize(uRot * satP), lightDir));
+  orbLight = mix(orbLight, 1.0, isMoon);
+
+  float satLight = mix(bodyLight, orbLight, isOrb);
+  float light = mix(0.74, clamp(satLight, 0.0, 1.25), uWa.x);
+  float tw = 0.86 + 0.14 * sin(t * 2.2 + s * 100.0);
+
+  vec3 shade = mix(vec3(0.01, 0.13, 0.05), vec3(0.50, 1.0, 0.34), pow(clamp(light, 0.0, 1.0), 1.25));
+  shade += vec3(0.10, 0.30, 0.10) * limb * diff * body;       // faint green atmosphere glow at the limb
+  shade = mix(shade, vec3(0.96, 0.98, 0.42) * (0.55 + 0.6 * light), spotM * 0.78);  // Great Spot hue shift
+  vec3 orbCol = mix(vec3(0.14, 0.76, 0.20), vec3(0.78, 1.0, 0.46), clamp(light, 0.0, 1.0));
+  orbCol = mix(orbCol, vec3(0.62, 0.95, 0.46), isMoon);
+  vec3 moss = mix(shade, orbCol, isOrb * uWa.x);
   vec3 neon = mix(vec3(0.12, 0.92, 0.14), vec3(0.72, 1.0, 0.22), s);
 
+  float pSize = aR.y * uSize * mix(1.0, 0.88, (isOrb - isMoon) * uWa.x) * (1.0 - isMoon * 0.15 * uWa.x) * (1.0 + body * 0.22 * uWa.x);
+  gl_PointSize = clamp(pSize * uDpr * (5.3 / max(c.w, 0.5)), 1.0, 9.0);
+
+  float orbFaint = mix(1.0, 0.62, (isOrb - isMoon) * uWa.x) * mix(1.0, 0.5, isMoon * uWa.x) * mix(1.0, 1.45, body * uWa.x);   // rings subtle, moons small & soft, body denser
   vC = mix(moss, neon, uNeon) * tw;
-  vA = uAlpha * vis * (0.48 + 0.52 * clamp(light, 0.0, 1.0)) * clamp(1.18 - c.w * 0.06, 0.32, 1.0);
+  vA = uAlpha * vis * solid * orbFaint * (0.46 + 0.54 * clamp(light, 0.0, 1.0)) * clamp(1.18 - c.w * 0.06, 0.32, 1.0);
 }
 `;
 
@@ -703,7 +774,7 @@ const scl = k => new Float32Array([k, 0, 0, 0, 0, k, 0, 0, 0, 0, k, 0, 0, 0, 0, 
 const KD = { a: 1, keep: 1, x: 0, y: 0, sc: 1, neon: 0, size: 1, spin: 1, jit: .012, rx: 0, rz: 0 };
 const K = (s, sh, o = {}) => Object.assign({ s, sh }, KD, o);
 
-const SATURN = { x: .36, y: .02, sc: 1.05, spin: .18, rx: .34, rz: .24, size: 1.55, jit: .008 };
+const SATURN = { x: .36, y: .02, sc: 1.05, spin: .18, rx: .22, rz: .10, size: 1.5, jit: .004 };   // Jupiter pose
 const DOTS   = { a: .85, keep: .48, sc: 1.65, neon: .45, size: .8, spin: .15 };
 const HELIX  = { a: .92, keep: .66, sc: 1.04, neon: .76, size: .95, spin: .36 };
 const DIAMOND = { a: .96, keep: .54, y: .66, sc: .66, neon: .95, size: .95, spin: .42, rx: .26, jit: .006 };
@@ -712,7 +783,7 @@ const WAVE   = { a: .68, keep: .48, y: -.35, sc: 1.12, neon: .72, size: .82, spi
 const KF = [
   K(0.0,   0, SATURN),
   K(0.5,   0, SATURN),
-  K(1.15,  0, { ...SATURN, x: 0, sc: 1.25, rx: .28, rz: .18 }),
+  K(1.15,  0, { ...SATURN, x: 0, sc: 1.25, rx: .26, rz: .10 }),
   K(2.0,   1, { a: .85, keep: .55, sc: 1.15, neon: .55, size: .9 }),
   K(3.0,   1, { a: .60, keep: .45, sc: 1.35, neon: .45, size: .8 }),
   K(3.7,   1, DOTS),
@@ -742,25 +813,43 @@ function sample(s) {
 
 const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
 addEventListener('pointermove', e => {
+  if (reduced || e.pointerType === 'touch') return;
   ptr.tx = (e.clientX / W - .5) * 2;
   ptr.ty = (.5 - e.clientY / H) * 2;
 }, { passive: true });
 
 function resizeGL() {
-  DPR = Math.min(devicePixelRatio || 1, 1.75);
+  DPR = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.75);
   canvas.width = Math.round(W * DPR);
   canvas.height = Math.round(H * DPR);
   if (glOK) gl.viewport(0, 0, canvas.width, canvas.height);
 }
 
+/* Where the model sits on screen. Landscape: keyframe offsets. Portrait: a larger planet parked in the open
+   lower area (above the dock) so it isn't buried under the headline. Shared by the renderer and the glow. */
+const TAN_H = Math.tan(35 * Math.PI / 360), DEPTH = 6;
+function pose(p, asp) {
+  const k = clamp(p.wa[0]);
+  const oldFit = asp < 1.1 ? clamp(asp / 1.35, .52, 1) : 1;
+  let fit = oldFit, X = p.x * Math.min(1, asp / 1.5), Y = p.y;
+  if (asp < 1) {
+    const rT = Math.min(.34 * W, .185 * H);                         // target planet radius in px
+    const fitP = rT * 2 * TAN_H * DEPTH / (H * 1.05);
+    const cy = H * .9 - rT * 1.15;                                 // centre y in px
+    const yP = -((cy / H) * 2 - 1) * TAN_H * DEPTH;
+    fit = lerp(oldFit, fitP, k); X = lerp(X, p.x * .3, k); Y = lerp(Y, p.y + yP, k);
+  }
+  return { X: X + ptr.x * .05, Y: Y + ptr.y * .035, fit };
+}
+
 function drawGL(s, time, intro) {
-  if (!glOK) return;
+  if (!glOK) return null;
   const p = sample(s);
-  const asp = W / H, fit = asp < 1.1 ? clamp(asp / 1.35, .52, 1) : 1;
+  const asp = W / H, { X: px0, Y: py0, fit } = pose(p, asp);
   const yaw = time * .11 * p.spin + ptr.x * .2 + s * .08 * p.spin;
   const pitch = p.rx + ptr.y * .11 + Math.sin(time * .25) * .035 * p.spin;
   const rotM = mul(rotZ(p.rz), mul(rotX(pitch), rotY(yaw)));
-  const model = mul(trans(p.x * Math.min(1, asp / 1.5) + ptr.x * .05, p.y + ptr.y * .035, 0), mul(rotM, scl(p.sc * fit)));
+  const model = mul(trans(px0, py0, 0), mul(rotM, scl(p.sc * fit)));
   const mvp = mul(persp(35 * Math.PI / 180, asp, .1, 60), mul(trans(0, 0, -6), model));
   const R = rotM;
   const r3 = new Float32Array([R[0], R[1], R[2], R[4], R[5], R[6], R[8], R[9], R[10]]);
@@ -772,7 +861,8 @@ function drawGL(s, time, intro) {
   gl.uniform1f(U.uSize, p.size * (asp < 1.1 ? .85 : 1)); gl.uniform1f(U.uJit, p.jit);
   gl.uniform1f(U.uDpr, DPR); gl.uniform1f(U.uNeon, p.neon); gl.uniform1f(U.uAlpha, p.a * intro);
   gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.drawArrays(gl.POINTS, 0, N);
+  gl.drawArrays(gl.POINTS, 0, drawN);
+  return p;
 }
 
 /* ======================================================================
@@ -864,8 +954,7 @@ const recDots = RECOGNITIONS.map((rec, idx) => {
 let activeCardIdx = 0;
 function jumpToCard(idx) {
   const clamped = clamp(idx, 0, CARD_COUNT - 1);
-  const targetS = cardScrollPos(clamped);
-  scrollTo({ top: targetS * H, behavior: reduced ? 'auto' : 'smooth' });
+  goTo(cardScrollPos(clamped), { silent: true });
 }
 $('#rec-prev').addEventListener('click', () => jumpToCard(activeCardIdx - 1));
 $('#rec-next').addEventListener('click', () => jumpToCard(activeCardIdx + 1));
@@ -894,11 +983,12 @@ const modalDocBtn = $('#modal-doc-btn');
 const modalExtBtn = $('#modal-ext-btn');
 const modalNote = $('#modal-note');
 
-function openRecModal(recId) {
+let modalOpener = null, modalToken = 0;
+async function openRecModal(recId, opener) {
   const rec = REC_MAP[recId];
   if (!rec) return;
-  modalLogo.onerror = () => { modalLogo.onerror = null; if (rec.logoFallback) modalLogo.src = rec.logoFallback; };
-  modalLogo.src = rec.logo;
+  modalOpener = opener || document.activeElement;
+  attachLogo(modalLogo, rec);
   modalLogo.alt = `${rec.org} logo`;
   modalIdx.textContent = `[ ${rec.index} ]`;
   modalOrg.textContent = rec.org;
@@ -906,35 +996,60 @@ function openRecModal(recId) {
   modalDesc.textContent = rec.description;
   modalDocType.textContent = rec.documentType || 'DOCUMENT';
   modalDocPath.textContent = rec.documentUrl || 'No document attached yet';
-  if (rec.documentUrl) {
-    modalDocBtn.href = rec.documentUrl;
-    modalDocBtn.style.display = 'inline-flex';
-  } else {
-    modalDocBtn.style.display = 'none';
-  }
-  if (rec.externalUrl) {
-    modalExtBtn.href = rec.externalUrl;
-    modalExtBtn.style.display = 'inline-flex';
-  } else {
-    modalExtBtn.style.display = 'none';
-  }
-  modalNote.textContent = rec.note || '';
+  modalNote.textContent = '';
+  modalDocBtn.classList.remove('is-missing'); modalDocBtn.removeAttribute('aria-disabled');
+  if (rec.documentUrl) { modalDocBtn.href = rec.documentUrl; modalDocBtn.style.display = 'inline-flex'; }
+  else { modalDocBtn.style.display = 'none'; }
+  if (rec.externalUrl) { modalExtBtn.href = rec.externalUrl; modalExtBtn.style.display = 'inline-flex'; }
+  else { modalExtBtn.style.display = 'none'; }
   modal.hidden = false;
   document.body.style.overflow = 'hidden';
+  requestAnimationFrame(() => modal.classList.add('open'));
+  modal.querySelector('.rec-modal-close').focus({ preventScroll: true });
+
+  // If the supporting file isn't in the deployed site yet, say so instead of linking to a 404 page
+  const token = ++modalToken;
+  if (rec.documentUrl && !(await assetExists(rec.documentUrl)) && token === modalToken && !modal.hidden) {
+    modalDocBtn.classList.add('is-missing'); modalDocBtn.setAttribute('aria-disabled', 'true');
+    modalDocBtn.removeAttribute('href'); modalDocBtn.removeAttribute('target');
+    modalDocPath.textContent = 'Document not uploaded yet';
+    modalNote.textContent = rec.note || '';
+  }
 }
 
 function closeRecModal() {
   if (modal.hidden) return;
+  modalToken++;
+  modal.classList.remove('open');
   modal.hidden = true;
   document.body.style.overflow = '';
+  if (modalOpener && modalOpener.focus) modalOpener.focus({ preventScroll: true });
 }
 
 document.addEventListener('click', e => {
   const btn = e.target.closest('[data-open-rec]');
-  if (btn) { e.preventDefault(); openRecModal(btn.dataset.openRec); return; }
-  if (e.target.closest('[data-close-modal]')) { closeRecModal(); }
+  if (btn) { e.preventDefault(); openRecModal(btn.dataset.openRec, btn); return; }
+  if (e.target.closest('[data-close-modal]')) { closeRecModal(); return; }
+  const dead = e.target.closest('.is-missing');
+  if (dead) e.preventDefault();
 });
-addEventListener('keydown', e => { if (e.key === 'Escape') closeRecModal(); });
+addEventListener('keydown', e => {
+  if (!modal.hidden) {
+    if (e.key === 'Escape') { closeRecModal(); return; }
+    if (e.key === 'Tab') {                                   // keep focus inside the dialog
+      const f = $$('a[href],button', modal).filter(x => x.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], lastEl = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
+      else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+    }
+    return;
+  }
+  if (activeScene === 'recognitions') {
+    if (e.key === 'ArrowRight') jumpToCard(activeCardIdx + 1);
+    if (e.key === 'ArrowLeft') jumpToCard(activeCardIdx - 1);
+  }
+});
 
 /* ======================================================================
    Scene refs & scroll update
@@ -946,17 +1061,21 @@ const S = {
   academic: el('academic'), certifications: el('certifications'),
   about: el('about'), contact: el('contact'), foot: el('foot')
 };
-const bgHero = $('.bg-hero'), bgSwirl = $('.bg-swirl');
+const bgHero = $('.bg-hero'), bgSwirl = $('.bg-swirl'), starsEl = $('#stars');
 const heroL = $('.hero-l'), heroR = $('.hero-r'), knowBtn = $('.know-btn'), knowR = $('.know-r');
 const gcards = $$('.gcard'), aboutCol = $('.about-col'), contactC = $('.contact-c');
 const dockLinks = $$('.dock a');
 
-function show(node, o) {
+function show(node, o, drift = 12) {
   o = clamp(o);
   node.style.opacity = o.toFixed(3);
   node.style.visibility = o < .005 ? 'hidden' : 'visible';
   node.style.pointerEvents = o > .5 ? 'auto' : 'none';
+  node.classList.toggle('live', o > .5);                 // only interactive when actually visible
+  node.style.transform = (o > .995 || reduced) ? 'none' : `translate3d(0,${((1 - o) * drift).toFixed(1)}px,0)`;
 }
+let activeScene = 'hero';
+const SCENE_RANGES = [['hero', 0, 4.6], ['recognitions', 4.6, 11.45], ['academic', 11.45, 12.95], ['certifications', 12.95, 14.45], ['about', 14.45, 15.85], ['contact', 15.85, 99]];
 
 function update(s, time) {
   // ---- 01 Hero ------------------------------------------------------
@@ -966,12 +1085,14 @@ function update(s, time) {
   heroR.style.transform = `translate3d(${-hx * 92}vw,${-hx * 6}vh,0) scale(${1 + hx * .25})`;
   heroR.style.transformOrigin = '0 0';
   bgHero.style.opacity = (1 - sm(seg(s, .7, 1.9))).toFixed(3);
+  starsEl.style.opacity = (sm(seg(s, .9, 2.2)) * .9).toFixed(3);
 
   // ---- 02 Know Your Assets -----------------------------------------
   const knowO = sm(seg(s, 1.75, 2.0)) * (1 - sm(seg(s, 3.0, 3.35)));
   show(S.know, knowO); scrub(SC.know, seg(s, 1.85, 2.7));
   const kb = sm(seg(s, 2.55, 2.95));
   knowBtn.style.opacity = kb; knowR.style.opacity = kb;
+  knowBtn.style.pointerEvents = kb > .5 ? 'auto' : 'none';
   knowR.style.transform = `translateY(${(1 - kb) * 20}px)`;
 
   // ---- 03 Tailored Transition --------------------------------------
@@ -992,7 +1113,7 @@ function update(s, time) {
     const op = clamp(1 - Math.max(0, ad - 1.25));
     g.style.opacity = op.toFixed(3);
     g.style.pointerEvents = (cIn * (1 - cOut) > 0.5 && ad < 0.75) ? 'auto' : 'none';
-    g.style.transform = `translate3d(${x.toFixed(1)}px,${(-cOut * H * .85 + (1 - cIn) * 70).toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${(1 - Math.min(ad, 2.5) * .08).toFixed(3)})`;
+    g.style.transform = `translate3d(${x.toFixed(1)}px,${(-cOut * UH * .85 + (1 - cIn) * 70).toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${(1 - Math.min(ad, 2.5) * .08).toFixed(3)})`;
   });
 
   // ---- 05 Organisations Logo Carousel ------------------------------
@@ -1027,51 +1148,162 @@ function update(s, time) {
   scrub(SC.foot, seg(s, 17.35, 18.0));
 
   // ---- Active Dock Highlight ---------------------------------------
+  let onLink = null;
   dockLinks.forEach(a => {
     const [lo, hi] = a.dataset.range.split(',').map(Number);
-    a.classList.toggle('on', s >= lo && s < hi);
+    const on = s >= lo && s < hi;
+    if (on) onLink = a;
+    if (a.classList.contains('on') !== on) { a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }
   });
+  if (onLink && onLink !== dockOn) { dockOn = onLink; moveDockInd(); }
+  const sc = SCENE_RANGES.find(([, lo, hi]) => s >= lo && s < hi);
+  if (sc) activeScene = sc[0];
+  progressBar.style.transform = `scaleX(${clamp(s / S_MAX).toFixed(4)})`;
 }
+let dockOn = null;
+const dockEl = $('.dock'), dockInd = document.createElement('span');
+dockInd.className = 'dock-ind'; dockEl.prepend(dockInd);
+function moveDockInd() {
+  if (!dockOn) return;
+  dockInd.style.width = dockOn.offsetWidth + 'px';
+  dockInd.style.transform = `translate3d(${dockOn.offsetLeft}px,0,0)`;
+  dockInd.style.opacity = 1;
+  const want = dockOn.offsetLeft - (dockEl.clientWidth - dockOn.offsetWidth) / 2;   // keep active item visible on small screens
+  if (dockEl.scrollWidth > dockEl.clientWidth + 2) dockEl.scrollTo({ left: want, behavior: reduced ? 'auto' : 'smooth' });
+}
+const progressBar = $('.progress i');
 
 /* ======================================================================
    Main animation loop
    ====================================================================== */
-let smoothS = -1, last = performance.now(), t0 = last;
+let smoothS = -1, last = performance.now(), t0 = last, emaDt = 1 / 60, frames = 0;
+const halo = $('.planet-halo');
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
-  const target = scrollY / H;
+  const target = scrollY / UH;
   if (smoothS < 0) smoothS = target;
   smoothS += (target - smoothS) * (reduced ? 1 : 1 - Math.exp(-dt * 4.4));
   if (Math.abs(target - smoothS) < .00005) smoothS = target;
 
-  ptr.x += (ptr.tx - ptr.x) * (1 - Math.exp(-dt * 2.4));
-  ptr.y += (ptr.ty - ptr.y) * (1 - Math.exp(-dt * 2.4));
+  if (!reduced && !coarse) {
+    ptr.x += (ptr.tx - ptr.x) * (1 - Math.exp(-dt * 2.4));
+    ptr.y += (ptr.ty - ptr.y) * (1 - Math.exp(-dt * 2.4));
+  }
 
-  const time = (now - t0) / 1000, intro = sm(time / 2.0);
+  const time = reduced ? 0.6 : (now - t0) / 1000, intro = reduced ? 1 : sm(((now - t0) / 1000) / 2.0);
   update(smoothS, time);
-  drawGL(smoothS, time, intro);
+  const p = drawGL(smoothS, time, intro);
   drawNet((sm(seg(smoothS, 1.3, 2.0)) * (1 - sm(seg(smoothS, 2.9, 3.35)))), dt, time);
+  updateHalo(p, intro);
+
+  // adaptive quality: if the GPU can't hold ~30fps, thin out the particle count (never below 35%)
+  emaDt += (dt - emaDt) * .06; frames++;
+  if (frames > 150 && frames % 45 === 0 && emaDt > .036 && drawN > N * .35) drawN = Math.floor(drawN * .82);
   requestAnimationFrame(frame);
 }
 
-function layout() {
-  W = innerWidth; H = innerHeight;
-  scroller.style.height = ((S_MAX + 1) * H) + 'px';
-  resizeGL(); resizeNet();
+/* Soft atmospheric glow that follows the planet's projected position (compositor-only: transform + opacity) */
+function updateHalo(p, intro) {
+  if (!halo || !p) return;
+  const asp = W / H, { X, Y, fit } = pose(p, asp), tanH = TAN_H, depth = DEPTH;
+  const px = (X / (tanH * asp * depth) * .5 + .5) * W, py = (.5 - Y / (tanH * depth) * .5) * H;
+  const rpx = (p.sc * fit / (tanH * depth)) * H * .5;
+  const o = clamp(p.wa[0]) * p.a * intro;
+  halo.style.opacity = o.toFixed(3);
+  halo.style.transform = `translate3d(${(px - W / 2).toFixed(1)}px,${(py - H / 2).toFixed(1)}px,0) scale(${(rpx * 2.1 / 220).toFixed(3)})`;
 }
-addEventListener('resize', layout);
+
+const coarse = matchMedia('(pointer:coarse)').matches;
+/* Static starfield, painted once per resize (zero per-frame cost) */
+function drawStars() {
+  const c = starsEl, ctx = c.getContext('2d');
+  c.width = Math.round(W * Math.min(DPR, 1.25)); c.height = Math.round(H * Math.min(DPR, 1.25));
+  ctx.clearRect(0, 0, c.width, c.height);
+  const rs = rng(7731), count = Math.round(W * H / 5200);
+  for (let i = 0; i < count; i++) {
+    const x = rs() * c.width, y = rs() * c.height, m = rs(), rad = (m < .94 ? .5 + rs() * .55 : 1 + rs() * .8) * Math.min(DPR, 1.25);
+    const tint = rs() < .35 ? '170,255,150' : '225,245,235';
+    ctx.fillStyle = `rgba(${tint},${(.25 + rs() * .55).toFixed(2)})`;
+    ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.2832); ctx.fill();
+  }
+}
+let laidOut = false;
+function layout() {
+  const w = innerWidth, h = innerHeight;
+  // Mobile browsers resize the viewport when the URL bar collapses. That must NOT change the scroll unit,
+  // or scrollY/UH drifts and every "jump to section" lands in the wrong place.
+  if (!laidOut || w !== W || Math.abs(h - UH) > 160) UH = h;
+  W = w; H = h;
+  scroller.style.height = ((S_MAX + 1) * UH + 240) + 'px';
+  resizeGL(); resizeNet(); drawStars(); moveDockInd();
+  laidOut = true;
+}
+let rsz = 0;
+addEventListener('resize', () => { cancelAnimationFrame(rsz); rsz = requestAnimationFrame(layout); });
 layout();
 
-/* Smooth scroll navigation for all [data-goto] links */
+/* ======================================================================
+   Navigation — one animated scroller for every button, dock link, card arrow and #hash.
+   (Replaces native smooth-scroll: it can't be interrupted by layout changes,
+    works the same on every browser, and always ends exactly on target.)
+   ====================================================================== */
+const SECTION_S = { hero: 0, know: 2.4, tailored: 3.9, recognitions: 5.2, organisations: 10.55, academic: 12.1, certifications: 13.6, about: 15.0, contact: 16.3, foot: 17.9 };
+$$('[data-goto]').forEach(a => { const id = (a.getAttribute('href') || '').slice(1); if (id && !(id in SECTION_S)) SECTION_S[id] = parseFloat(a.dataset.goto); });
+let tween = null;
+function stopTween() { if (tween) { cancelAnimationFrame(tween.raf); tween = null; } }
+function goTo(s, opts = {}) {
+  stopTween();
+  const to = Math.round(clamp(s, 0, S_MAX) * UH), from = scrollY, dist = to - from;
+  if (reduced || opts.instant || Math.abs(dist) < 3) { scrollTo(0, to); if (opts.instant) smoothS = to / UH; return; }
+  const dur = clamp(.75 + Math.abs(dist) / UH * .11, .9, 1.9) * 1000, t1 = performance.now();
+  const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  tween = { raf: 0 };
+  const step = now => {
+    if (!tween) return;
+    const k = clamp((now - t1) / dur);
+    scrollTo(0, Math.round(from + dist * ease(k)));
+    if (k < 1) tween.raf = requestAnimationFrame(step); else { tween = null; scrollTo(0, to); }
+  };
+  tween.raf = requestAnimationFrame(step);
+}
+['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, e => { if (ev !== 'keydown' || ['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)) stopTween(); }, { passive: true }));
+
+function setHash(id) { try { const h = id ? '#' + id : ''; if (location.hash !== h) history.replaceState(null, '', h || (location.pathname + location.search)); } catch (e) { /* file:// or sandbox */ } }
 document.addEventListener('click', e => {
-  const a = e.target.closest('[data-goto]');
-  if (!a) return;
+  const a = e.target.closest('a[data-goto], a[href^="#"]');
+  if (!a || a.classList.contains('is-missing')) return;
+  const id = (a.getAttribute('href') || '').slice(1);
+  const s = a.dataset.goto !== undefined ? parseFloat(a.dataset.goto) : SECTION_S[id];
+  if (s === undefined || isNaN(s)) return;
   e.preventDefault();
-  scrollTo({ top: parseFloat(a.dataset.goto) * H, behavior: reduced ? 'auto' : 'smooth' });
+  goTo(s);
+  if (id) setHash(id);
 });
+addEventListener('hashchange', () => { const id = location.hash.slice(1); if (id in SECTION_S) goTo(SECTION_S[id]); });
+let idleT = 0;
+addEventListener('scroll', () => {                       // keep the URL shareable: #recognitions etc.
+  clearTimeout(idleT);
+  idleT = setTimeout(() => { if (!tween && activeScene) setHash(activeScene === 'hero' ? '' : activeScene); }, 450);
+}, { passive: true });
+
+/* Spotlight that follows the pointer on cards (desktop only) */
+if (!coarse) document.addEventListener('pointermove', e => {
+  const c = e.target.closest && e.target.closest('.gcard,.acad-card,.cert-card');
+  if (!c) return;
+  const b = c.getBoundingClientRect();
+  c.style.setProperty('--mx', (e.clientX - b.left).toFixed(0) + 'px');
+  c.style.setProperty('--my', (e.clientY - b.top).toFixed(0) + 'px');
+}, { passive: true });
 
 $('#year').textContent = new Date().getFullYear();
-window.__goto = v => { scrollTo(0, v * H); smoothS = v; };
+window.__goto = v => { scrollTo(0, v * UH); smoothS = v; };
 
+// Deep links (…/#recognitions) land on the right scene; then reveal the page
+{
+  const id = location.hash.slice(1);
+  if (id in SECTION_S && id !== 'hero') goTo(SECTION_S[id], { instant: true });
+}
 requestAnimationFrame(frame);
+const reveal = () => document.documentElement.classList.add('ready');
+(document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1400))]) : Promise.resolve()).then(() => requestAnimationFrame(reveal));
 })();
